@@ -1,0 +1,22 @@
+# dependencies
+node_modules/
+server/node_modules/
+
+# secrets / env
+.env
+.env.*
+!.env.example
+.dev.vars
+
+# cloudflare / wrangler
+.wrangler/
+
+# os / editor
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*
+
+# build/output
+dist/
+.vercel/
