@@ -34,3 +34,24 @@ service-account*.json
 
 # local agent tooling config
 .claude/
+
+# ---------------------------------------------------------------------------
+# The database (data/) — content tables ARE committed so a fresh clone works.
+# Member data is NOT: the backend creates these at runtime and they hold
+# personal information. See data/README.md.
+# ---------------------------------------------------------------------------
+data/members.csv
+data/weights.csv
+data/measures.csv
+data/food_log.csv
+data/workouts.csv
+data/habits.csv
+data/checkins.csv
+data/photos.csv
+data/leads.csv
+data/support.csv
+data/*.csv.tmp
+
+# Openverse search cache — ~1 MB, rebuilt on demand by scripts/get-images.js.
+# (.image-picks.json IS committed: it records which photo each card uses.)
+scripts/.openverse-cache.json

@@ -421,6 +421,125 @@ table.t td b { font-weight: 600; }
   .page-head { align-items: flex-start; flex-direction: column; }
 }
 
+/* ---------- signed-in user chip ---------- */
+.user-chip { position: relative; }
+.user-btn {
+  display: flex; align-items: center; gap: 9px;
+  background: rgba(255,255,255,.05); border: 1px solid var(--line);
+  padding: 5px 12px 5px 5px; border-radius: 999px;
+  font: inherit; font-size: 14px; font-weight: 500; color: var(--muted); cursor: pointer;
+}
+.user-btn:hover { color: var(--text); border-color: var(--line-strong); }
+.user-av {
+  display: grid; place-items: center; width: 27px; height: 27px; border-radius: 50%;
+  background: linear-gradient(140deg, var(--accent), var(--accent-2));
+  color: #0a1400; font-weight: 800; font-size: 13px;
+}
+.user-name { max-width: 130px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.user-menu {
+  position: absolute; right: 0; top: calc(100% + 8px); min-width: 216px; z-index: 60;
+  background: var(--panel-solid); border: 1px solid var(--line-strong); border-radius: 14px;
+  padding: 8px; box-shadow: var(--shadow); display: none;
+}
+.user-menu.open { display: block; }
+.user-menu a {
+  display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 14.5px;
+  padding: 9px 12px; border-radius: 10px; font-weight: 500;
+}
+.user-menu a:hover { background: rgba(255,255,255,.06); color: var(--text); }
+.user-menu .sep { height: 1px; background: var(--line); margin: 6px 8px; }
+.user-menu .lbl {
+  color: var(--faint); font-size: 11px; padding: 8px 12px 6px;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.guest-cta { display: flex; align-items: center; gap: 8px; }
+
+/* ---------- photography on cards -------------------------------------------
+ * A recipe or an exercise is a visual thing. The emoji stays as a badge so the
+ * card still reads if an image is missing or slow.
+ * ------------------------------------------------------------------------- */
+.card.has-img { padding: 0; }
+.card-media {
+  position: relative; aspect-ratio: 16 / 10; overflow: hidden;
+  background: linear-gradient(140deg, rgba(198,242,78,.10), rgba(110,168,255,.10));
+}
+.card-media img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  transition: transform .45s cubic-bezier(.2,.7,.3,1);
+}
+.card:hover .card-media img { transform: scale(1.055); }
+.card-media::after {
+  content: ""; position: absolute; inset: auto 0 0 0; height: 55%; pointer-events: none;
+  background: linear-gradient(to top, rgba(8,9,11,.88), rgba(8,9,11,.12) 62%, transparent);
+}
+/* The emoji is only shown when there is no photograph. Over a real image at
+ * badge size it reads as a smudge, but it is the right fallback when the photo
+ * is missing — so it stays in the markup and CSS decides. */
+.card-emoji { display: none; }
+
+.card-media.no-img { display: grid; place-items: center; }
+.card-media.no-img img { display: none; }
+.card-media.no-img::after { display: none; }
+.card-media.no-img .card-emoji { display: block; font-size: 46px; }
+
+.card-tag {
+  position: absolute; right: 11px; top: 11px; z-index: 1;
+  background: rgba(8,9,11,.72); border: 1px solid rgba(255,255,255,.16);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  color: var(--text); font-size: 11.5px; font-weight: 600;
+  padding: 4px 10px; border-radius: 999px;
+}
+.card-tag.cal { color: var(--accent); }
+
+.card-body { padding: 15px 19px 19px; display: flex; flex-direction: column; flex: 1; }
+.card.has-img h3 { margin: 0 0 4px; }
+
+/* ---------- photography inside modals ----------
+ * Bleeds to the edge, so the negative margin must match .modal's padding (30px,
+ * 22px on small screens) and the top corners must match its 20px radius. */
+.modal-hero {
+  margin: -30px -30px 20px; overflow: hidden;
+  border-radius: 19px 19px 0 0;
+  aspect-ratio: 21 / 9; position: relative;
+  background: linear-gradient(140deg, rgba(198,242,78,.1), rgba(110,168,255,.1));
+}
+.modal-hero img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.modal-hero::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(16,19,23,.95), transparent 62%);
+}
+.modal-hero.no-img { display: none; }
+
+/* ---------- exercise thumbnails in lists ---------- */
+.ex-thumb {
+  width: 52px; height: 52px; border-radius: 11px; object-fit: cover; flex: none;
+  background: rgba(255,255,255,.05); border: 1px solid var(--line);
+}
+
+/* ---------- a page banner ---------- */
+.page-banner {
+  position: relative; border-radius: var(--radius-lg); overflow: hidden;
+  margin-bottom: 30px; min-height: 190px; display: flex; align-items: flex-end;
+  border: 1px solid var(--line);
+}
+.page-banner img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.page-banner::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(105deg, rgba(8,9,11,.92) 12%, rgba(8,9,11,.55) 55%, rgba(8,9,11,.25));
+}
+.page-banner .pb-text { position: relative; z-index: 1; padding: 26px 30px; max-width: 620px; }
+.page-banner h2 { font-size: clamp(24px, 3vw, 34px); font-weight: 800; letter-spacing: -.025em; }
+.page-banner p { color: #c8cfd8; font-size: 15px; margin-top: 8px; }
+
+@media (max-width: 900px) {
+  .modal-hero { margin: -22px -22px 18px; }
+}
+@media (max-width: 620px) {
+  .user-name { display: none; }
+  .page-banner { min-height: 150px; }
+  .page-banner .pb-text { padding: 20px; }
+}
+
 /* ---------- motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }

@@ -11,8 +11,10 @@ const Discover = (() => {
   function render() {
     const el = document.getElementById('view-discover');
     el.innerHTML = `
+      ${UI.banner('assets/images/pages/discover.jpg', 'Discover',
+        'Verified gyms, studios, coaches and events near you — with a free trial worth asking for.')}
       <div class="page-head">
-        <div><h2>Discover</h2><div class="sub">Verified places, coaches and events near you. ${Store.data.logs.leads.length} trial request${Store.data.logs.leads.length === 1 ? '' : 's'} sent.</div></div>
+        <div><div class="sub">${Store.data.logs.leads.length} trial request${Store.data.logs.leads.length === 1 ? '' : 's'} sent.</div></div>
         <div class="acts">
           <select class="inp" id="dvDistrict" style="width:auto">${DISTRICTS.map(d => `<option${d === district ? ' selected' : ''}>${d}</option>`).join('')}</select>
           <select class="inp" id="dvSort" style="width:auto">
@@ -66,18 +68,19 @@ const Discover = (() => {
         <span class="map-note">Map is illustrative in the prototype · real tiles + geolocation in Phase 2</span>
       </div>
       <div class="card-grid mt2">${list.length ? list.map(v => `
-        <div class="card" data-v="${v.id}">
-          ${v.sponsored ? '<span class="sponsor">Sponsored</span>' : ''}
-          <span class="emoji">${v.emoji}</span>
-          <h3>${UI.esc(v.name)} ${v.verified ? '<span class="b ok" style="vertical-align:middle">verified</span>' : ''}</h3>
-          <div class="meta">
-            <span class="pill">📍 ${UI.esc(v.district)}</span>
-            <span class="pill cal">★ ${v.rating}</span>
-            <span class="pill">${VenueDB.money(v.priceFrom)}${v.priceFrom ? '/mo' : ''}</span>
-            ${v.open24 ? '<span class="pill lvl">24/7</span>' : ''}
+        <div class="card has-img" data-v="${v.id}">
+          ${UI.media(v, { tag: `★ ${v.rating}`, tagClass: 'cal' })}
+          <div class="card-body">
+            ${v.sponsored ? '<span class="sponsor">Sponsored</span>' : ''}
+            <h3>${UI.esc(v.name)} ${v.verified ? '<span class="b ok" style="vertical-align:middle">verified</span>' : ''}</h3>
+            <div class="meta">
+              <span class="pill">📍 ${UI.esc(v.district)}</span>
+              <span class="pill">${VenueDB.money(v.priceFrom)}${v.priceFrom ? '/mo' : ''}</span>
+              ${v.open24 ? '<span class="pill lvl">24/7</span>' : ''}
+            </div>
+            <p class="desc">${v.activities.map(a => UI.esc(a)).join(' · ')}</p>
+            <span class="more">${v.trial ? '🎟️ ' + UI.esc(v.trial) : 'View profile'} →</span>
           </div>
-          <p class="desc">${v.activities.join(' · ')}</p>
-          <span class="more">${v.trial ? '🎟️ ' + UI.esc(v.trial) : 'View profile'} →</span>
         </div>`).join('') : UI.empty('🔍', 'Nothing matches those filters', 'Try clearing a filter or changing district.')}
       </div>
       <div class="note mt2"><b>Why there is no "Book now" yet.</b> The pilot measures demand first: profile views → trial requests → gyms that respond.

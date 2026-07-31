@@ -89,16 +89,18 @@ const Workouts = (() => {
     const grid = document.getElementById('workoutGrid');
     const list = WORKOUTS.filter(match);
     grid.innerHTML = list.map(w => `
-      <div class="card" data-workout="${w.id}">
-        <span class="emoji">${w.emoji}</span>
-        <h3>${w.name}</h3>
-        <div class="meta">
-          <span class="pill lvl">${w.level}</span>
-          <span class="pill">📍 ${w.place}</span>
-          <span class="pill">${w.days}x / week</span>
+      <div class="card has-img" data-workout="${w.id}">
+        ${UI.media(w, { tag: `${w.weeks} weeks` })}
+        <div class="card-body">
+          <h3>${UI.esc(w.name)}</h3>
+          <div class="meta">
+            <span class="pill lvl">${UI.esc(w.level)}</span>
+            <span class="pill">📍 ${UI.esc(w.place)}</span>
+            <span class="pill">${w.days}x / week</span>
+          </div>
+          <p class="desc">${UI.esc(w.desc)}</p>
+          <span class="more">See program →</span>
         </div>
-        <p class="desc">${w.desc}</p>
-        <span class="more">See program →</span>
       </div>`).join('');
     grid.querySelectorAll('[data-workout]').forEach(el =>
       el.addEventListener('click', () => openWorkout(el.dataset.workout)));
@@ -108,7 +110,8 @@ const Workouts = (() => {
     const w = WORKOUTS.find(x => x.id === id);
     if (!w) return;
     window.openModal(`
-      <h2>${w.emoji} ${w.name}</h2>
+      ${UI.hero(w)}
+      <h2>${w.emoji} ${UI.esc(w.name)}</h2>
       <div class="meta">
         <span class="pill lvl">${w.level}</span>
         <span class="pill">📍 ${w.place}</span>

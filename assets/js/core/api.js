@@ -60,7 +60,10 @@ const Api = (() => {
   };
 
   async function loadContent() {
-    const targets = [['foods', FOODS], ['exercises', EXERCISES], ['tracks', TRACKS],
+    // Db already read data/*.csv on boot; when a backend is up it wins, because
+    // pointing at one is an explicit choice (it may be serving a live Sheet).
+    const targets = [['foods', FOODS], ['exercises', EXERCISES], ['recipes', RECIPES],
+      ['programmes', WORKOUTS], ['tracks', TRACKS],
       ['lessons', LESSONS], ['venues', VENUES], ['challenges', CHALLENGES]];
     for (const [kind, arr] of targets) {
       try {

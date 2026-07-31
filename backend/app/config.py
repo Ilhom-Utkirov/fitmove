@@ -15,6 +15,11 @@ class Settings(BaseSettings):
         env_file=BACKEND_DIR / ".env", env_file_encoding="utf-8", extra="ignore"
     )
 
+    # --- CSV files (the default store) ---
+    #: Folder holding data/*.csv. Relative paths resolve from the repository root.
+    fitmove_data_dir: str = "data"
+    use_csv_store: bool = True
+
     # --- Google Sheets ---
     google_service_account_file: str = "service-account.json"
     google_service_account_json: str = ""
@@ -38,6 +43,11 @@ class Settings(BaseSettings):
         if not p.is_absolute():
             p = BACKEND_DIR / p
         return p if p.exists() else None
+
+    @property
+    def data_dir(self) -> Path:
+        p = Path(self.fitmove_data_dir)
+        return p if p.is_absolute() else REPO_DIR / p
 
     @property
     def sheets_configured(self) -> bool:

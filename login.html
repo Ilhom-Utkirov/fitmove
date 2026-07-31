@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Sign in to FitMove — your daily plan, food and training log, progress and coach." />
+<meta name="theme-color" content="#08090b" />
+<title>Sign in — FitMove</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%AA%3C/text%3E%3C/svg%3E" />
+<link rel="stylesheet" href="assets/css/styles.css" />
+<link rel="stylesheet" href="assets/css/auth.css" />
+</head>
+<body>
+
+<div class="auth-wrap">
+
+  <!-- ===== left: the promise ===== -->
+  <aside class="auth-side">
+    <img class="auth-side-img" src="assets/images/pages/auth-login.jpg" alt="" aria-hidden="true" />
+
+    <a class="auth-brand" href="index.html">
+      <span class="brand-mark">💪</span>
+      <span>Fit<span class="accent">Move</span></span>
+    </a>
+
+    <div class="auth-pitch">
+      <h1>Move young.<br /><span class="grad">Live strong.</span></h1>
+      <p>Pick up exactly where you left off — your plan, your streak and your coach are waiting.</p>
+      <ul class="auth-points">
+        <li><span class="tick">✓</span><span><b>One screen for today.</b> What to eat, what to train, nothing else.</span></li>
+        <li><span class="tick">✓</span><span><b>Food that knows osh.</b> Real portions, not guesses.</span></li>
+        <li><span class="tick">✓</span><span><b>Coach Vita, 24/7.</b> A human coach reviews every plan change.</span></li>
+      </ul>
+    </div>
+
+    <div class="auth-side-foot">
+      <span>26 recipes</span><span>8 programmes</span><span>Built in Tashkent</span>
+    </div>
+  </aside>
+
+  <!-- ===== right: the form ===== -->
+  <main class="auth-main">
+    <div class="auth-card">
+      <h2>Welcome back</h2>
+      <p class="sub">Sign in to continue your plan.</p>
+
+      <div class="auth-alert" id="alert" role="alert"><span>⚠️</span><span id="alertText"></span></div>
+
+      <form id="loginForm" novalidate>
+        <div class="field" id="fEmail">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com"
+                 autocomplete="username" required />
+          <p class="err" id="eEmail"></p>
+        </div>
+
+        <div class="field" id="fPassword">
+          <label for="password">Password</label>
+          <div class="pw-wrap">
+            <input type="password" id="password" name="password" placeholder="Your password"
+                   autocomplete="current-password" required />
+            <button type="button" class="pw-toggle" id="pwToggle" aria-label="Show password">Show</button>
+          </div>
+          <p class="err" id="ePassword"></p>
+        </div>
+
+        <button class="auth-btn" type="submit" id="submitBtn">Sign in</button>
+      </form>
+
+      <p class="auth-alt">New here? <a href="signup.html">Create an account</a></p>
+
+      <div class="auth-or">or try a demo account</div>
+
+      <div class="demo-box">
+        <h4>These live in <code>data/users.csv</code></h4>
+        <div class="demo-row">
+          <span><code>demo@fitmove.uz</code><small>Member · demo1234</small></span>
+          <button class="demo-fill" data-email="demo@fitmove.uz" data-pw="demo1234">Use</button>
+        </div>
+        <div class="demo-row">
+          <span><code>coach@fitmove.uz</code><small>Instructor portal · fitmove123</small></span>
+          <button class="demo-fill" data-email="coach@fitmove.uz" data-pw="fitmove123">Use</button>
+        </div>
+        <div class="demo-row">
+          <span><code>admin@fitmove.uz</code><small>Admin portal · fitmove123</small></span>
+          <button class="demo-fill" data-email="admin@fitmove.uz" data-pw="fitmove123">Use</button>
+        </div>
+      </div>
+
+      <a class="auth-back" href="index.html?about=1">← Back to the site</a>
+    </div>
+  </main>
+
+</div>
+
+<script src="assets/js/core/db.js"></script>
+<script src="assets/js/core/auth.js"></script>
+<script>
+/* ===== sign-in page behaviour ===== */
+(() => {
+  const form = document.getElementById('loginForm');
+  const alertBox = document.getElementById('alert');
+  const alertText = document.getElementById('alertText');
+  const btn = document.getElementById('submitBtn');
+
+  /* already signed in? go straight through */
+  if (Auth.current()) location.replace(nextPage());
+
+  function nextPage() {
+    const next = new URLSearchParams(location.search).get('next') || 'index.html';
+    // only ever redirect within this site
+    return /^[\w.-]+\.html$/.test(next) ? next : 'index.html';
+  }
+
+  const clearErrors = () => {
+    alertBox.classList.remove('on');
+    document.querySelectorAll('.field').forEach(f => f.classList.remove('bad'));
+  };
+
+  function showError(field, message) {
+    alertText.textContent = message;
+    alertBox.classList.add('on');
+    const map = { email: 'Email', password: 'Password' };
+    if (map[field]) {
+      document.getElementById('f' + map[field]).classList.add('bad');
+      document.getElementById('e' + map[field]).textContent = message;
+    }
+  }
+
+  /* show / hide password */
+  const pw = document.getElementById('password');
+  document.getElementById('pwToggle').addEventListener('click', (e) => {
+    const shown = pw.type === 'text';
+    pw.type = shown ? 'password' : 'text';
+    e.target.textContent = shown ? 'Show' : 'Hide';
+    e.target.setAttribute('aria-label', shown ? 'Show password' : 'Hide password');
+    pw.focus();
+  });
+
+  /* demo account buttons */
+  document.querySelectorAll('.demo-fill').forEach(b => b.addEventListener('click', () => {
+    document.getElementById('email').value = b.dataset.email;
+    pw.value = b.dataset.pw;
+    clearErrors();
+    form.requestSubmit();
+  }));
+
+  document.querySelectorAll('input').forEach(i => i.addEventListener('input', clearErrors));
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    clearErrors();
+
+    const email = document.getElementById('email').value.trim();
+    const password = pw.value;
+
+    if (!email) return showError('email', 'Please enter your email.');
+    if (!password) return showError('password', 'Please enter your password.');
+
+    btn.disabled = true;
+    btn.textContent = 'Signing in…';
+    try {
+      const res = await Auth.login(email, password);
+      if (!res.ok) {
+        showError(res.field, res.error);
+        return;
+      }
+      btn.textContent = 'Welcome back ✓';
+      location.href = nextPage();
+    } catch (err) {
+      showError('', 'Something went wrong signing in. Please try again.');
+    } finally {
+      if (!Auth.current()) { btn.disabled = false; btn.textContent = 'Sign in'; }
+    }
+  });
+})();
+</script>
+</body>
+</html>

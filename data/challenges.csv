@@ -1,0 +1,7 @@
+﻿id,title,emoji,metric,team,days,joined,reward,sponsor,rules
+ch1,"10,000 steps for 30 days",👟,steps,FALSE,30,1284,FitMove badge + free class at a partner studio,Olympus Fitness,"Steps count from the app or a connected health app. Manual entries above 25,000 are reviewed."
+ch2,Three workouts a week,🏋️,workouts,FALSE,28,903,Coach consultation (30 min),FitMove,A workout counts when at least 60% of the planned sets are logged.
+ch3,Tashkent district challenge,🏙️,team steps,TRUE,21,3160,Winning district gets a community event + sponsor prizes,AquaLife,Team totals are averaged per active member so small districts are not penalised.
+ch4,No sugary drinks,🥤,habit,FALSE,21,741,Healthy meal voucher,Partner café,Self-reported daily. Honesty over perfection — one slip does not remove you.
+ch5,Family walking month,👨‍👩‍👧,team steps,TRUE,30,512,Family event tickets,Ecopark,Up to 5 household members per team.
+ch6,Sleep consistency,😴,habit,FALSE,14,388,150 FitPoints,FitMove,Log a sleep time within a 60-minute window for 14 nights.

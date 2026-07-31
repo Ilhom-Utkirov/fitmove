@@ -35,6 +35,8 @@ const App = (() => {
 
   /* ---------- routing ---------- */
   function go(view) {
+    // A signed-out visitor may read About; anything else means signing in first.
+    if (typeof Auth !== 'undefined' && Auth.isGuest() && view !== 'about') return Auth.gate();
     if (!document.getElementById('view-' + view)) view = 'today';
     current = view;
     document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + view));
@@ -128,7 +130,10 @@ const App = (() => {
   }
 
   /* ---------- boot ---------- */
-  function boot() {
+  async function boot() {
+    // Signed-out visitors go to the login screen before anything renders.
+    if (typeof Auth !== 'undefined' && !Auth.require()) return;
+
     buildMenu();
 
     document.body.addEventListener('click', (e) => {
@@ -146,16 +151,34 @@ const App = (() => {
     document.addEventListener('click', (e) => { if (!e.target.closest('.more-wrap')) closeMenu(); });
     document.querySelectorAll('.role-switch button').forEach(b => b.addEventListener('click', () => setRole(b.dataset.role)));
 
+    // The CSV database owns the content — read it before anything renders.
+    // Falls back to the built-in arrays on its own if the files are unreachable.
+    if (typeof Db !== 'undefined') await Db.load();
+    if (typeof Auth !== 'undefined') Auth.paint();
+
     // legacy modules that own static markup
     Recipes.init(); Workouts.init(); Coach.init(); Reminders.init(); Tools.init();
 
-    go(Store.data.profile.onboarded ? 'today' : 'today');
+    // Signed-out visitor: the pitch only, with nothing to switch into.
+    if (typeof Auth !== 'undefined' && Auth.isGuest()) {
+      document.querySelector('.role-switch').style.display = 'none';
+      document.querySelector('.tabbar').style.display = 'none';
+      current = 'about';
+      document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === 'view-about'));
+      return;
+    }
+
+    // Land on the home screen of whatever this account actually is: a coach
+    // signs in to the coach dashboard, not to somebody's Today screen.
+    const role = Store.data.ui.role;
+    go((NAV[role] && NAV[role][0][0]) || 'today');
 
     // Optional backend: content overrides + state sync. No-ops when unreachable.
     if (typeof Api !== 'undefined') Api.init();
 
-    if (!Store.data.profile.onboarded) {
-      setTimeout(() => toast('👋', 'Welcome to FitMove', 'Create a plan, or load demo data to explore every screen.'), 900);
+    if (role === 'member' && !Store.data.profile.onboarded) {
+      setTimeout(() => toast('👋', `Welcome to FitMove${Store.data.profile.name ? ', ' + Store.data.profile.name : ''}`,
+        'Create a plan, or load demo data to explore every screen.'), 900);
     }
   }
 

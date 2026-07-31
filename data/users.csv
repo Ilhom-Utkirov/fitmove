@@ -1,0 +1,6 @@
+user_id,email,name,password_hash,role,member_id,status,created_at
+u_demo,demo@fitmove.uz,Demo User,7ed3795a14124d78aa041c889d2fd36806b0ac70d2ae0dc36b0493cdd10dc4f6,member,FM-DEMO01,active,2026-01-15
+u_aziz,aziz@example.com,Aziz,4a82361dc2f1335db444bfc0fb92b6362284f3df1750bf92f73575a552505afd,member,FM-AZIZ01,active,2026-02-03
+u_coach,coach@fitmove.uz,Nilufar Karimova,d670ee3f06c4aef7a637d7c239fab7e0dd324fca153368e6fd6623b397e28a92,instructor,,active,2026-01-10
+u_admin,admin@fitmove.uz,Admin,4345a65afa0361185187e0527eb8c7b54949040d4d5b196b1aa9b9fffc78ccef,admin,,active,2026-01-10
+u_ops,ops@fitmove.uz,Operations,105c1c1b8dca9a8ebcd354875c2de2ec5e0e236860bca5cd1beaaaa360e9972a,ops,,active,2026-01-10

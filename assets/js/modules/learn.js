@@ -11,8 +11,10 @@ const Learn = (() => {
     const done = Store.data.logs.lessons;
 
     el.innerHTML = `
+      ${UI.banner('assets/images/pages/learn.jpg', 'Learn',
+        'Three minutes at a time. Every lesson is medically reviewed, dated and sourced.')}
       <div class="page-head">
-        <div><h2>Learn</h2><div class="sub">${done.length} of ${LESSONS.length} lessons completed · every lesson is reviewed and dated</div></div>
+        <div><div class="sub">${done.length} of ${LESSONS.length} lessons completed · every lesson is reviewed and dated</div></div>
         ${track ? '<div class="acts"><button class="btn btn-sm btn-ghost" id="lnBack">← All tracks</button></div>' : ''}
       </div>
       ${track ? trackView(track) : tracksView()}`;

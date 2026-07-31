@@ -30,9 +30,19 @@ def content(kind: str, db: Store = Depends(store)) -> dict[str, Any]:
     if kind not in CONTENT_TABS:
         raise HTTPException(404, f"Unknown content kind '{kind}'. "
                                  f"Expected one of: {', '.join(CONTENT_TABS)}")
-    rows = db.read(kind)
-    shaped = [SHAPERS[kind](r) for r in rows]
+    shaped = [SHAPERS[kind](r) for r in db.read(kind)]
+    if kind == "programmes":
+        _join_blocks(shaped, [_block(r) for r in db.read("programme_blocks")])
     return {"kind": kind, "count": len(shaped), "items": shaped}
+
+
+def _join_blocks(programmes: list[dict[str, Any]], blocks: list[dict[str, Any]]) -> None:
+    """Attach programme_blocks rows to their programme, in block_order."""
+    by_id = {p["id"]: p for p in programmes}
+    for row in sorted(blocks, key=lambda b: b["block_order"]):
+        target = by_id.get(row["programme_id"])
+        if target is not None:
+            target["blocks"].append({"title": row["title"], "items": row["items"]})
 
 
 # ---------------------------------------------------------------------------
@@ -92,11 +102,43 @@ def _list(cell: Any) -> list[str]:
 def _exercise(r: dict[str, Any]) -> dict[str, Any]:
     return {
         "id": r.get("id", ""), "name": r.get("name", ""), "emoji": r.get("emoji") or "🏋️",
+        "image": r.get("image", ""),
         "muscles": _list(r.get("muscles")), "equip": r.get("equip") or "None",
         "level": r.get("level") or "Beginner",
         "how": _list(r.get("how")), "mistakes": _list(r.get("mistakes")),
         "easier": r.get("easier", ""), "harder": r.get("harder", ""),
         "home": r.get("home", ""), "avoid": r.get("avoid") or "—",
+    }
+
+
+def _recipe(r: dict[str, Any]) -> dict[str, Any]:
+    return {
+        "id": r.get("id", ""), "name": r.get("name", ""), "cat": r.get("cat") or "Lunch",
+        "emoji": r.get("emoji") or "🍽️", "image": r.get("image", ""),
+        "kcal": num(r.get("kcal"), 0), "p": num(r.get("protein"), 0),
+        "c": num(r.get("carbs"), 0), "f": num(r.get("fat"), 0),
+        "time": num(r.get("minutes"), 10), "desc": r.get("desc", ""),
+        "ingredients": _list(r.get("ingredients")), "steps": _list(r.get("steps")),
+        "tags": _list(r.get("tags")),
+    }
+
+
+def _programme(r: dict[str, Any]) -> dict[str, Any]:
+    return {
+        "id": r.get("id", ""), "name": r.get("name", ""), "emoji": r.get("emoji") or "🏋️",
+        "image": r.get("image", ""), "level": r.get("level") or "Beginner",
+        "place": r.get("place") or "Home", "days": num(r.get("days"), 3),
+        "weeks": num(r.get("weeks"), 4), "goal": r.get("goal", ""),
+        "equip": r.get("equip") or "None", "desc": r.get("desc", ""),
+        "tips": _list(r.get("tips")), "blocks": [],
+    }
+
+
+def _block(r: dict[str, Any]) -> dict[str, Any]:
+    return {
+        "programme_id": r.get("programme_id", ""),
+        "block_order": num(r.get("block_order"), 0),
+        "title": r.get("title", ""), "items": _list(r.get("items")),
     }
 
 
@@ -121,6 +163,7 @@ def _lesson(r: dict[str, Any]) -> dict[str, Any]:
 def _venue(r: dict[str, Any]) -> dict[str, Any]:
     return {
         "id": r.get("id", ""), "name": r.get("name", ""), "emoji": r.get("emoji") or "🏋️",
+        "image": r.get("image", ""),
         "district": r.get("district", ""), "rating": num(r.get("rating"), 0),
         "reviews": num(r.get("reviews"), 0), "priceFrom": num(r.get("price_from"), 0),
         "verified": flag(r.get("verified")), "sponsored": flag(r.get("sponsored")),
@@ -144,6 +187,7 @@ def _challenge(r: dict[str, Any]) -> dict[str, Any]:
 
 
 SHAPERS = {
-    "foods": _food, "exercises": _exercise, "tracks": _track,
+    "foods": _food, "exercises": _exercise, "recipes": _recipe,
+    "programmes": _programme, "programme_blocks": _block, "tracks": _track,
     "lessons": _lesson, "venues": _venue, "challenges": _challenge,
 }

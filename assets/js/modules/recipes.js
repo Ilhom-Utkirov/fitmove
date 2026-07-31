@@ -149,16 +149,18 @@ const Recipes = (() => {
     const grid = document.getElementById('recipeGrid');
     const list = activeFilter === 'All' ? RECIPES : RECIPES.filter(r => r.cat === activeFilter);
     grid.innerHTML = list.map(r => `
-      <div class="card" data-recipe="${r.id}">
-        <span class="emoji">${r.emoji}</span>
-        <h3>${r.name}</h3>
-        <div class="meta">
-          <span class="pill">${r.cat}</span>
-          <span class="pill cal">${r.kcal} kcal</span>
-          <span class="pill">⏱ ${r.time} min</span>
+      <div class="card has-img" data-recipe="${r.id}">
+        ${UI.media(r, { tag: `${r.kcal} kcal`, tagClass: 'cal' })}
+        <div class="card-body">
+          <h3>${UI.esc(r.name)}</h3>
+          <div class="meta">
+            <span class="pill">${UI.esc(r.cat)}</span>
+            <span class="pill">🍗 ${r.p}g protein</span>
+            <span class="pill">⏱ ${r.time} min</span>
+          </div>
+          <p class="desc">${UI.esc(r.desc)}</p>
+          <span class="more">View recipe →</span>
         </div>
-        <p class="desc">${r.desc}</p>
-        <span class="more">View recipe →</span>
       </div>`).join('');
     grid.querySelectorAll('[data-recipe]').forEach(el =>
       el.addEventListener('click', () => openRecipe(el.dataset.recipe)));
@@ -168,9 +170,10 @@ const Recipes = (() => {
     const r = RECIPES.find(x => x.id === id);
     if (!r) return;
     window.openModal(`
-      <h2>${r.emoji} ${r.name}</h2>
+      ${UI.hero(r)}
+      <h2>${r.emoji} ${UI.esc(r.name)}</h2>
       <div class="meta">
-        <span class="pill">${r.cat}</span>
+        <span class="pill">${UI.esc(r.cat)}</span>
         <span class="pill cal">${r.kcal} kcal</span>
         <span class="pill">⏱ ${r.time} min</span>
       </div>

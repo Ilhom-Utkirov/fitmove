@@ -258,18 +258,21 @@ const Train = (() => {
   /* ---------------- library ---------------- */
   function libraryTab() {
     return `<div class="card-grid">${EXERCISES.map(e => `
-      <div class="card" data-ex="${e.id}">
-        <span class="emoji">${e.emoji}</span>
-        <h3>${UI.esc(e.name)}</h3>
-        <div class="meta"><span class="pill lvl">${e.level}</span><span class="pill">${UI.esc(e.equip)}</span></div>
-        <p class="desc">${e.muscles.join(' · ')}</p>
-        <span class="more">How to do it →</span>
+      <div class="card has-img" data-ex="${e.id}">
+        ${UI.media(e, { tag: e.level })}
+        <div class="card-body">
+          <h3>${UI.esc(e.name)}</h3>
+          <div class="meta"><span class="pill">${UI.esc(e.equip)}</span></div>
+          <p class="desc">${e.muscles.map(m => UI.esc(m)).join(' · ')}</p>
+          <span class="more">How to do it →</span>
+        </div>
       </div>`).join('')}</div>`;
   }
 
   function openExercise(id) {
     const e = ExDB.byId(id); if (!e) return;
     window.openModal(`
+      ${UI.hero(e)}
       <h2>${e.emoji} ${UI.esc(e.name)}</h2>
       <div class="meta"><span class="pill lvl">${e.level}</span><span class="pill">${UI.esc(e.equip)}</span>${e.muscles.map(m => `<span class="pill">${m}</span>`).join('')}</div>
       <h4>How to do it</h4><ol>${e.how.map(s => `<li>${UI.esc(s)}</li>`).join('')}</ol>
@@ -327,13 +330,17 @@ const Train = (() => {
   /* ---------------- programmes ---------------- */
   function programmesTab() {
     return `<div class="card-grid">${WORKOUTS.map(w => `
-      <div class="card" data-prog="${w.id}">
-        <span class="emoji">${w.emoji}</span>
-        <h3>${UI.esc(w.name)}</h3>
-        <div class="meta"><span class="pill lvl">${w.level}</span><span class="pill">📍 ${w.place}</span><span class="pill">${w.days}× / week</span>
-          ${Store.data.plan.programmeId === w.id ? '<span class="pill cal">current</span>' : ''}</div>
-        <p class="desc">${UI.esc(w.desc)}</p>
-        <span class="more">${Store.data.plan.programmeId === w.id ? 'Your programme' : 'Choose this →'}</span>
+      <div class="card has-img" data-prog="${w.id}">
+        ${UI.media(w, {
+          tag: Store.data.plan.programmeId === w.id ? 'Current' : `${w.weeks} weeks`,
+          tagClass: Store.data.plan.programmeId === w.id ? 'cal' : '',
+        })}
+        <div class="card-body">
+          <h3>${UI.esc(w.name)}</h3>
+          <div class="meta"><span class="pill lvl">${UI.esc(w.level)}</span><span class="pill">📍 ${UI.esc(w.place)}</span><span class="pill">${w.days}× / week</span></div>
+          <p class="desc">${UI.esc(w.desc)}</p>
+          <span class="more">${Store.data.plan.programmeId === w.id ? 'Your programme' : 'Choose this →'}</span>
+        </div>
       </div>`).join('')}</div>`;
   }
 

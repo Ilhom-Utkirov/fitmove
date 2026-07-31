@@ -127,6 +127,38 @@ const UI = (() => {
   const heatColor = (v) => v == null ? 'rgba(255,255,255,.04)'
     : `rgba(198,242,78,${(0.12 + (v / 100) * 0.75).toFixed(2)})`;
 
+  /* ---------- photography ----------------------------------------------------
+   * A recipe or an exercise is a visual thing, so cards lead with a photograph.
+   * The emoji stays on top of it as a badge and takes over completely when the
+   * file is missing — a row with no picture still looks deliberate rather than
+   * broken. Photos live in assets/images/ (see CREDITS.md); the path comes from
+   * the `image` column of the CSV.
+   * ------------------------------------------------------------------------ */
+  const IMG_FAIL = "this.closest('.card-media,.modal-hero').classList.add('no-img')";
+
+  function media(item, { tag = '', tagClass = '' } = {}) {
+    const emoji = item.emoji || '🏋️';
+    const label = tag ? `<span class="card-tag ${tagClass}">${esc(tag)}</span>` : '';
+    // The emoji is always in the markup but CSS only reveals it in the .no-img
+    // state, so a photo that fails to load still leaves a deliberate-looking card.
+    if (!item.image) return `<div class="card-media no-img"><span class="card-emoji">${emoji}</span>${label}</div>`;
+    return `<div class="card-media">
+      <img src="${esc(item.image)}" alt="${esc(item.name || item.title || '')}" loading="lazy" onerror="${IMG_FAIL}" />
+      <span class="card-emoji">${emoji}</span>${label}
+    </div>`;
+  }
+
+  /** Wide image across the top of a modal. Nothing at all when there is no photo. */
+  const hero = (item) => item && item.image
+    ? `<div class="modal-hero"><img src="${esc(item.image)}" alt="${esc(item.name || '')}" onerror="${IMG_FAIL}" /></div>`
+    : '';
+
+  /** Banner at the head of a page. */
+  const banner = (src, title, sub) => `<div class="page-banner">
+      <img src="${esc(src)}" alt="" onerror="this.style.display='none'" />
+      <div class="pb-text"><h2>${esc(title)}</h2><p>${esc(sub)}</p></div>
+    </div>`;
+
   /* ---------- misc ---------- */
   const badge = (text, kind = '') => `<span class="b ${kind}">${esc(text)}</span>`;
   const empty = (icon, title, body) => `<div class="empty"><span class="e">${icon}</span><b>${esc(title)}</b>${esc(body || '')}</div>`;
@@ -149,5 +181,6 @@ const UI = (() => {
     });
   }
 
-  return { esc, n0, n1, clamp, pct, tile, barrow, ring, chart, spark, vbars, bodySVG, heatColor, badge, empty, toggle, click };
+  return { esc, n0, n1, clamp, pct, tile, barrow, ring, chart, spark, vbars, bodySVG, heatColor,
+           media, hero, banner, badge, empty, toggle, click };
 })();

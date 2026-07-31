@@ -9,8 +9,10 @@ const Community = (() => {
   function render() {
     const el = document.getElementById('view-community');
     el.innerHTML = `
+      ${UI.banner('assets/images/pages/community.jpg', 'Community',
+        'Challenges, groups and a leaderboard that ranks consistency — never kilograms lost.')}
       <div class="page-head">
-        <div><h2>Community</h2><div class="sub">${Store.data.profile.district || 'Tashkent'} · ${UI.n0(Store.data.points)} FitPoints · ${Store.data.challenges.length} challenge${Store.data.challenges.length === 1 ? '' : 's'} joined</div></div>
+        <div><div class="sub">${Store.data.profile.district || 'Tashkent'} · ${UI.n0(Store.data.points)} FitPoints · ${Store.data.challenges.length} challenge${Store.data.challenges.length === 1 ? '' : 's'} joined</div></div>
         <div class="acts"><button class="btn btn-sm btn-primary" id="cmPost">Share an update</button></div>
       </div>
       <div class="seg" id="cmTabs" style="margin-bottom:18px">

@@ -45,22 +45,41 @@ TABS: dict[str, list[str]] = {
     "leads": ["date", "member_id", "venue_id", "status", "note"],
     "support": ["date", "member_id", "topic", "message", "status"],
 
+    # ---- accounts ----
+    # `password_hash` is sha256("<user_id>:<password>"). Never the password.
+    "users": [
+        "user_id", "email", "name", "password_hash", "role",
+        "member_id", "status", "created_at",
+    ],
+
     # ---- content the team edits by hand ----
     "foods": [
         "id", "name", "alt", "emoji", "cat",
         "kcal", "protein", "carbs", "fat", "fibre", "portions", "variants",
     ],
     "exercises": [
-        "id", "name", "emoji", "muscles", "equip", "level",
+        "id", "name", "emoji", "image", "muscles", "equip", "level",
         "how", "mistakes", "easier", "harder", "home", "avoid",
     ],
+    "recipes": [
+        "id", "name", "cat", "emoji", "image",
+        "kcal", "protein", "carbs", "fat", "minutes",
+        "desc", "ingredients", "steps", "tags",
+    ],
+    # A programme's sections live in their own table, joined by programme_id —
+    # two levels of nesting do not fit in one spreadsheet cell.
+    "programmes": [
+        "id", "name", "emoji", "image", "level", "place",
+        "days", "weeks", "goal", "equip", "desc", "tips",
+    ],
+    "programme_blocks": ["programme_id", "block_order", "title", "items"],
     "tracks": ["id", "title", "emoji", "desc"],
     "lessons": [
         "id", "track", "title", "minutes", "body", "why", "myth", "fact",
         "action", "habit", "sources", "review", "reviewed", "warning",
     ],
     "venues": [
-        "id", "name", "emoji", "district", "rating", "reviews", "price_from",
+        "id", "name", "emoji", "image", "district", "rating", "reviews", "price_from",
         "verified", "sponsored", "trial", "activities", "facilities", "hours",
         "equipment", "trainers", "cancel",
     ],
@@ -82,7 +101,8 @@ LOG_TABS = {
 }
 
 #: Tabs a client may read as reference content.
-CONTENT_TABS = ("foods", "exercises", "tracks", "lessons", "venues", "challenges")
+CONTENT_TABS = ("foods", "exercises", "recipes", "programmes", "programme_blocks",
+                "tracks", "lessons", "venues", "challenges")
 
 
 class Store(Protocol):

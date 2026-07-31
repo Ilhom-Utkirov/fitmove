@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Create your FitMove account — a daily plan, food and training logging, progress tracking and an AI coach." />
+<meta name="theme-color" content="#08090b" />
+<title>Create your account — FitMove</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%AA%3C/text%3E%3C/svg%3E" />
+<link rel="stylesheet" href="assets/css/styles.css" />
+<link rel="stylesheet" href="assets/css/auth.css" />
+</head>
+<body>
+
+<div class="auth-wrap">
+
+  <!-- ===== left: the promise ===== -->
+  <aside class="auth-side">
+    <img class="auth-side-img" src="assets/images/pages/auth-signup.jpg" alt="" aria-hidden="true" />
+
+    <a class="auth-brand" href="index.html">
+      <span class="brand-mark">💪</span>
+      <span>Fit<span class="accent">Move</span></span>
+    </a>
+
+    <div class="auth-pitch">
+      <h1>Start today.<br /><span class="grad">Not on Monday.</span></h1>
+      <p>Your first plan takes about a minute to build. No card, no commitment.</p>
+      <ul class="auth-points">
+        <li><span class="tick">✓</span><span><b>A plan that adapts.</b> The weekly check-in looks at sleep and hunger before it ever cuts calories.</span></li>
+        <li><span class="tick">✓</span><span><b>Trends, not scale panic.</b> We show the direction, never a single bad morning.</span></li>
+        <li><span class="tick">✓</span><span><b>Your data stays yours.</b> Photos are private until you say otherwise — and you can revoke it in one tap.</span></li>
+      </ul>
+    </div>
+
+    <div class="auth-side-foot">
+      <span>Free to start</span><span>No card needed</span><span>Cancel anytime</span>
+    </div>
+  </aside>
+
+  <!-- ===== right: the form ===== -->
+  <main class="auth-main">
+    <div class="auth-card">
+      <h2>Create your account</h2>
+      <p class="sub">One account for the plan, the log and the coach.</p>
+
+      <div class="auth-alert" id="alert" role="alert"><span>⚠️</span><span id="alertText"></span></div>
+
+      <form id="signupForm" novalidate>
+        <div class="field" id="fName">
+          <label for="name">Your name</label>
+          <input type="text" id="name" name="name" placeholder="Aziz" autocomplete="name" required />
+          <p class="err" id="eName"></p>
+        </div>
+
+        <div class="field" id="fEmail">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com"
+                 autocomplete="email" required />
+          <p class="err" id="eEmail"></p>
+        </div>
+
+        <div class="field" id="fGoal">
+          <label for="goal">What do you want to work on?</label>
+          <select id="goal" name="goal">
+            <option value="fatloss">🔥 Fat loss</option>
+            <option value="muscle">💪 Muscle gain</option>
+            <option value="maintain">⚖️ Maintain weight</option>
+            <option value="fitness">🏃 Improve fitness</option>
+            <option value="habits">🌱 Better health habits</option>
+          </select>
+        </div>
+
+        <div class="field" id="fPassword">
+          <label for="password">Password</label>
+          <div class="pw-wrap">
+            <input type="password" id="password" name="password" placeholder="At least 8 characters"
+                   autocomplete="new-password" required />
+            <button type="button" class="pw-toggle" id="pwToggle" aria-label="Show password">Show</button>
+          </div>
+          <div class="pw-meter" id="pwMeter"><span></span><span></span><span></span><span></span></div>
+          <p class="hint" id="pwHint">Use at least 8 characters, with letters and numbers.</p>
+          <p class="err" id="ePassword"></p>
+        </div>
+
+        <div class="field" id="fConfirm">
+          <label for="confirm">Confirm password</label>
+          <div class="pw-wrap">
+            <input type="password" id="confirm" name="confirm" placeholder="Type it again"
+                   autocomplete="new-password" required />
+          </div>
+          <p class="err" id="eConfirm"></p>
+        </div>
+
+        <label class="check" id="fTerms" for="terms">
+          <input type="checkbox" id="terms" name="terms" />
+          <span>I agree to the terms, and I understand FitMove gives fitness guidance —
+                not medical advice or a diagnosis.</span>
+        </label>
+
+        <button class="auth-btn" type="submit" id="submitBtn">Create account</button>
+      </form>
+
+      <p class="auth-alt">Already have an account? <a href="login.html">Sign in</a></p>
+
+      <a class="auth-back" href="index.html?about=1">← Back to the site</a>
+    </div>
+  </main>
+
+</div>
+
+<script src="assets/js/core/db.js"></script>
+<script src="assets/js/core/auth.js"></script>
+<script>
+/* ===== sign-up page behaviour ===== */
+(() => {
+  const form = document.getElementById('signupForm');
+  const alertBox = document.getElementById('alert');
+  const alertText = document.getElementById('alertText');
+  const btn = document.getElementById('submitBtn');
+
+  if (Auth.current()) location.replace('index.html');
+
+  const clearErrors = () => {
+    alertBox.classList.remove('on');
+    alertBox.classList.remove('ok');
+    document.querySelectorAll('.field, .check').forEach(f => f.classList.remove('bad'));
+  };
+
+  const FIELDS = { name: 'Name', email: 'Email', password: 'Password', confirm: 'Confirm', terms: 'Terms' };
+
+  function showError(field, message) {
+    alertText.textContent = message;
+    alertBox.classList.add('on');
+    const id = FIELDS[field];
+    if (!id) return;
+    document.getElementById('f' + id).classList.add('bad');
+    const err = document.getElementById('e' + id);
+    if (err) err.textContent = message;
+  }
+
+  /* show / hide password */
+  const pw = document.getElementById('password');
+  document.getElementById('pwToggle').addEventListener('click', (e) => {
+    const shown = pw.type === 'text';
+    pw.type = shown ? 'password' : 'text';
+    e.target.textContent = shown ? 'Show' : 'Hide';
+    pw.focus();
+  });
+
+  /* password strength — length, letters, numbers, symbols */
+  const meter = document.getElementById('pwMeter');
+  const hint = document.getElementById('pwHint');
+  const LABELS = ['', 'Weak — add a few more characters', 'Fair — add a number or a symbol',
+                  'Good password', 'Strong password'];
+  pw.addEventListener('input', () => {
+    const v = pw.value;
+    let score = 0;
+    if (v.length >= 8) score++;
+    if (v.length >= 12) score++;
+    if (/[a-zA-Z]/.test(v) && /[0-9]/.test(v)) score++;
+    if (/[^a-zA-Z0-9]/.test(v)) score++;
+    score = Math.min(4, score);
+    meter.className = 'pw-meter' + (v ? ' s' + score : '');
+    hint.textContent = v ? LABELS[score] || LABELS[1]
+                         : 'Use at least 8 characters, with letters and numbers.';
+  });
+
+  document.querySelectorAll('input, select').forEach(i => i.addEventListener('input', clearErrors));
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    clearErrors();
+
+    btn.disabled = true;
+    btn.textContent = 'Creating your account…';
+    try {
+      const res = await Auth.signup({
+        name: document.getElementById('name').value,
+        email: document.getElementById('email').value,
+        password: pw.value,
+        confirm: document.getElementById('confirm').value,
+        goal: document.getElementById('goal').value,
+        terms: document.getElementById('terms').checked,
+      });
+
+      if (!res.ok) {
+        showError(res.field, res.error);
+        return;
+      }
+
+      alertBox.classList.add('on', 'ok');
+      alertText.textContent = 'Account created. Taking you to your plan…';
+      btn.textContent = 'Done ✓';
+      setTimeout(() => { location.href = 'index.html'; }, 550);
+    } catch (err) {
+      showError('', 'Something went wrong creating your account. Please try again.');
+    } finally {
+      if (!Auth.current()) { btn.disabled = false; btn.textContent = 'Create account'; }
+    }
+  });
+})();
+</script>
+</body>
+</html>
