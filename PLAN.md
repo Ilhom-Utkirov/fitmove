@@ -3,6 +3,11 @@
 
 > **The one-line pitch:** Obesity is rising fast among young people in our country. FitMove turns a chain of fitness clubs into a *movement* — a place where young people share their real transformation stories, follow simple science-based recipes and workouts, and get a personal AI coach that keeps them on track every single day.
 
+> **This document is the business case.** The product specification — the six products, all twenty
+> member modules, the coaching/partner/corporate/admin/operations portals, the data model and
+> permissions, safety rules, analytics and the MVP scope — lives in [`docs/`](docs/README.md).
+> What is actually built today is listed in [`docs/19-implementation-status.md`](docs/19-implementation-status.md).
+
 ---
 
 ## 0. Why this matters (the problem)

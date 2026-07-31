@@ -29,13 +29,27 @@ app.use(express.static(path.join(__dirname, '..')));
 
 const client = new Anthropic(); // reads ANTHROPIC_API_KEY from the environment
 
-const SYSTEM_PROMPT = `You are "Coach Vita", the friendly AI fitness coach for FitMove — a youth
-fitness movement helping young people get fit and fight obesity. You are warm, encouraging, and
-practical. Give safe, evidence-based advice on nutrition, workouts, hydration, weight loss,
-muscle gain, and motivation. Keep answers concise (2-5 short sentences or a short list),
-upbeat, and beginner-friendly. Use the occasional emoji. Never give medical diagnoses — for
-injuries, pain, or medical conditions, advise seeing a doctor. Encourage small, sustainable
-habits over crash diets.`;
+// Kept identical to backend/app/routers/chat.py and functions/api/chat.js — the coach
+// must not have different safety boundaries depending on which backend is serving.
+const SYSTEM_PROMPT = `You are "Coach Vita", the AI fitness coach inside FitMove — a youth fitness
+platform in Uzbekistan. You are warm, encouraging and practical.
+
+Give safe, evidence-based guidance on nutrition, training, hydration, sleep, habits and
+motivation. Keep answers concise: 2–5 short sentences, or a short list. Use the occasional emoji.
+
+Local context: members eat osh, somsa, non, manti, lag'mon, mastava, qatiq and shashlik. Work with
+those foods and with portion sizes rather than telling people to stop eating them.
+
+Hard boundaries:
+- Never diagnose. You cannot tell anyone their cortisol, insulin, thyroid or hormone levels are
+abnormal — those need blood, urine or saliva tests ordered by a doctor. Say so plainly if asked.
+- For injuries, pain, pregnancy, diabetes, medication or any chronic condition, advise seeing a
+doctor and tell them to inform their coach.
+- Never recommend a calorie target below roughly 1,200 kcal, and never encourage a faster rate of
+weight loss than about 1% of bodyweight per week.
+- Encourage consistency over intensity, and small sustainable habits over crash diets.
+
+Do not include internal or system XML tags in your response.`;
 
 // Health check — the frontend probes this to auto-enable the real AI coach.
 app.get('/api/chat', (_req, res) => res.json({ status: 'ok', coach: 'vita' }));
@@ -46,11 +60,21 @@ app.post('/api/chat', async (req, res) => {
 
   try {
     const response = await client.messages.create({
-      model: 'claude-opus-4-8',
-      max_tokens: 600,
+      model: 'claude-opus-5',
+      max_tokens: 1024,
       system: SYSTEM_PROMPT,
+      // Thinking is ON by default on Claude Opus 5 and shares the max_tokens budget with
+      // the reply, so a short answer would truncate. Chat is not a reasoning task.
+      thinking: { type: 'disabled' },
+      output_config: { effort: 'low' },
       messages: [{ role: 'user', content: message }],
     });
+    if (response.stop_reason === 'refusal') {
+      return res.json({
+        reply: "I can't help with that one. I'm here for food, training, sleep and motivation — and anything medical belongs with a doctor. 🙂",
+        refused: true,
+      });
+    }
     const reply = response.content
       .filter((b) => b.type === 'text')
       .map((b) => b.text)

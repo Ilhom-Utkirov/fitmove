@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="description" content="FitMove — a youth fitness movement. Healthy recipes, workout programs, an AI coach, and daily reminders to train and drink water." />
+<meta name="description" content="FitMove — a fitness platform: daily plan, food and training logging, progress and body tracking, coaching, community, challenges, and gym discovery." />
 <meta name="theme-color" content="#08090b" />
 <title>FitMove — Move Young. Live Strong.</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -11,141 +11,79 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%AA%3C/text%3E%3C/svg%3E" />
 <link rel="stylesheet" href="assets/css/styles.css" />
+<link rel="stylesheet" href="assets/css/platform.css" />
 </head>
 <body>
 
 <!-- ===== Top navigation ===== -->
 <header class="nav">
-  <a href="#" class="brand" data-nav="home">
+  <a href="#" class="brand" data-nav="today">
     <span class="brand-mark">💪</span>
     <span class="brand-name">Fit<span class="accent">Move</span></span>
   </a>
+
   <button class="nav-toggle" id="navToggle" aria-label="Menu">☰</button>
-  <nav class="nav-links" id="navLinks">
-    <a href="#" data-nav="home" class="active">Home</a>
-    <a href="#" data-nav="recipes">Recipes</a>
-    <a href="#" data-nav="workouts">Workouts</a>
-    <a href="#" data-nav="coach">AI Coach</a>
-    <a href="#" data-nav="reminders">Reminders</a>
-    <a href="#" data-nav="tools">Tools</a>
-  </nav>
+
+  <nav class="nav-links" id="navLinks"></nav>
+
+  <div class="nav-right">
+    <div class="role-switch" role="group" aria-label="Switch product">
+      <button data-role="member" class="on">Member</button>
+      <button data-role="instructor">Instructor</button>
+      <button data-role="admin">Admin</button>
+      <button data-role="ops">Ops</button>
+    </div>
+    <div class="more-wrap">
+      <button class="more-btn" id="moreBtn" aria-haspopup="true">More ▾</button>
+      <div class="more-menu" id="moreMenu"></div>
+    </div>
+  </div>
 </header>
 
 <main id="app">
 
-  <!-- ===== HOME ===== -->
-  <section class="view active" id="view-home">
-    <div class="hero">
-      <div class="hero-text">
-        <span class="tag"><span class="dot"></span> A youth fitness movement</span>
-        <h1>Move young.<br /><span class="grad">Live strong.</span></h1>
-        <p class="lead">
-          Obesity is one of the biggest problems facing young people today.
-          FitMove is where we change that — together. Real stories, simple recipes,
-          smart workouts, and a coach in your pocket that never lets you quit.
-        </p>
-        <div class="hero-actions">
-          <button class="btn btn-primary" data-nav="coach">Talk to your AI coach →</button>
-          <button class="btn btn-ghost" data-nav="workouts">Start training</button>
-        </div>
-        <div class="proof">
-          <div class="avatars"><span>🏃</span><span>🏋️</span><span>🚴</span><span>🧘</span><span>💪</span></div>
-          <small>Built for the <b>next generation</b> of a fitter nation.</small>
-        </div>
-      </div>
-      <div class="hero-card">
-        <div class="coach-bubble">
-          <div class="avatar">🤖</div>
-          <div>
-            <strong>Coach Vita</strong>
-            <p>"Hey! I'll remind you to drink water, plan your workouts, and keep you going. Ready?"</p>
-          </div>
-        </div>
-        <div class="mini-stats">
-          <div><span class="big" id="stat-recipes">24</span><small>recipes</small></div>
-          <div><span class="big" id="stat-workouts">8</span><small>programs</small></div>
-          <div><span class="big">24/7</span><small>AI coach</small></div>
-        </div>
-      </div>
-    </div>
+  <!-- ===== MEMBER: rendered by JS ===== -->
+  <section class="view active" id="view-today"></section>
+  <section class="view" id="view-plan"></section>
+  <section class="view" id="view-food"></section>
+  <section class="view" id="view-train"></section>
+  <section class="view" id="view-progress"></section>
+  <section class="view" id="view-community"></section>
+  <section class="view" id="view-discover"></section>
+  <section class="view" id="view-learn"></section>
+  <section class="view" id="view-payments"></section>
+  <section class="view" id="view-profile"></section>
 
-    <div class="logos">
-      <p>Everything a young person needs to get started</p>
-      <div class="row">
-        <span>🥗 Eat</span><span>🏋️ Train</span><span>💧 Hydrate</span><span>🤖 Coach</span><span>📊 Track</span><span>🔥 Belong</span>
-      </div>
-    </div>
-
-    <div class="section-head">
-      <h2>Why FitMove works</h2>
-      <p>Gyms give you a place. We give you the daily habit.</p>
-    </div>
-    <div class="feature-grid">
-      <div class="feature"><span class="fi">🥗</span><h3>Eat smart</h3><p>24+ healthy recipes with calories and macros — food that's simple, cheap, and actually tasty.</p></div>
-      <div class="feature"><span class="fi">🏋️</span><h3>Train right</h3><p>Programs for total beginners to advanced, at the gym or at home with zero equipment.</p></div>
-      <div class="feature"><span class="fi">🤖</span><h3>AI coach</h3><p>Ask anything about food, training, or motivation. Get answers instantly, any time.</p></div>
-      <div class="feature"><span class="fi">💧</span><h3>Daily reminders</h3><p>Gentle nudges to drink water and hit your workouts. Habits beat willpower.</p></div>
-      <div class="feature"><span class="fi">📊</span><h3>Know your numbers</h3><p>Instant BMI and daily-calorie targets so you train with a real goal.</p></div>
-      <div class="feature"><span class="fi">🔥</span><h3>A movement</h3><p>You're not alone. This is a community of young people getting fit together.</p></div>
-    </div>
-
-    <!-- FAQ -->
-    <div class="block-title"><span>Questions</span><h2>Frequently asked</h2></div>
-    <div class="faq">
-      <details open>
-        <summary>Is FitMove free to use?</summary>
-        <p>Yes — the core experience (recipes, workouts, the AI coach, and reminders) is free. Premium coaching and personalized plans come in a later phase.</p>
-      </details>
-      <details>
-        <summary>Do I need any equipment?</summary>
-        <p>No. Many programs are 100% bodyweight and can be done at home. Others are built for the gym — just pick your level and your place.</p>
-      </details>
-      <details>
-        <summary>How does the reminder assistant work?</summary>
-        <p>Open the Reminders tab, choose how often you want water nudges and which days you train. Keep the tab open and allow notifications — Coach Vita does the rest.</p>
-      </details>
-      <details>
-        <summary>Is the advice safe?</summary>
-        <p>The coach gives general, beginner-friendly guidance on food, training, and habits. It's not medical advice — for injuries or health conditions, see a doctor.</p>
-      </details>
-      <details>
-        <summary>How does this help a fitness club?</summary>
-        <p>It keeps members active between visits with daily habits, reminders, and community — the missing piece that drives retention and attracts young people. See the roadmap in the project's plan.</p>
-      </details>
-    </div>
-
-    <div class="cta-band">
-      <h2>Ready to start today?</h2>
-      <p>Set your first water reminder — it takes 10 seconds.</p>
-      <button class="btn btn-primary" data-nav="reminders">Set a reminder →</button>
-    </div>
-  </section>
+  <!-- ===== PORTALS: rendered by JS ===== -->
+  <section class="view" id="view-instructor"></section>
+  <section class="view" id="view-admin"></section>
+  <section class="view" id="view-ops"></section>
 
   <!-- ===== RECIPES ===== -->
   <section class="view" id="view-recipes">
     <div class="section-head">
       <h2>Healthy recipes</h2>
-      <p>Simple, affordable meals to fuel a fit life. Filter by meal type.</p>
+      <p>Simple, affordable meals to fuel a fit life. Tap a recipe to log it straight into your day.</p>
     </div>
     <div class="filters" id="recipeFilters"></div>
     <div class="card-grid" id="recipeGrid"></div>
   </section>
 
-  <!-- ===== WORKOUTS ===== -->
+  <!-- ===== WORKOUT PROGRAMMES ===== -->
   <section class="view" id="view-workouts">
     <div class="section-head">
-      <h2>Workout programs</h2>
-      <p>Pick your level and your place. No excuses — home or gym, we've got you.</p>
+      <h2>Workout programmes</h2>
+      <p>Pick your level and your place. Set one as your programme in <b>Train → Programmes</b>.</p>
     </div>
     <div class="filters" id="workoutFilters"></div>
     <div class="card-grid" id="workoutGrid"></div>
   </section>
 
-  <!-- ===== COACH ===== -->
+  <!-- ===== COACH CHAT ===== -->
   <section class="view" id="view-coach">
     <div class="section-head">
       <h2>Coach Vita — your AI fitness coach</h2>
-      <p>Ask about food, workouts, weight loss, or motivation. Try the quick questions below.</p>
+      <p>Ask about food, workouts, weight loss, or motivation. Your human coach reviews every plan change.</p>
     </div>
     <div class="chat-wrap">
       <div class="chat" id="chat"></div>
@@ -208,13 +146,15 @@
       <span id="notifStatus">checking…</span>
       <button class="btn btn-sm" id="notifEnable">Enable browser notifications</button>
     </div>
+    <div class="note mt2">Quiet hours, per-category opt-outs and server-side push are specified in
+      <b>docs/01-member-app.md</b>. The prototype uses browser notifications so the daily habit loop works with zero setup.</div>
   </section>
 
   <!-- ===== TOOLS ===== -->
   <section class="view" id="view-tools">
     <div class="section-head">
       <h2>Know your numbers</h2>
-      <p>Quick calculators to set a real, personal goal.</p>
+      <p>Quick calculators. Your real targets live in <b>My Plan</b>, where they adapt every week.</p>
     </div>
     <div class="reminder-grid">
       <div class="panel">
@@ -248,26 +188,153 @@
     <div class="panel ai-panel">
       <h3>⚡ Real AI coach</h3>
       <p class="muted">The demo coach runs offline with zero setup. When this site is deployed to Cloudflare
-      (or run with the included server), the coach is automatically powered by a real Claude AI model via a
-      secure serverless function — your API key stays safe on the server. See <code>DEPLOY.md</code>.</p>
+      (or run with the included server), the coach is automatically powered by a real Claude model via a
+      secure serverless function — your API key stays on the server. See <code>DEPLOY.md</code>.</p>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT / the pitch ===== -->
+  <section class="view" id="view-about">
+    <div class="hero">
+      <div class="hero-text">
+        <span class="tag"><span class="dot"></span> A youth fitness movement</span>
+        <h1>Move young.<br /><span class="grad">Live strong.</span></h1>
+        <p class="lead">
+          Obesity is one of the biggest problems facing young people today. FitMove is the digital layer
+          that keeps them active between gym visits — and the platform that gyms, coaches and employers
+          plug into.
+        </p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" data-nav="today">Open the app →</button>
+          <button class="btn btn-ghost" data-nav="instructor">See the instructor portal</button>
+        </div>
+        <div class="proof">
+          <div class="avatars"><span>🏃</span><span>🏋️</span><span>🚴</span><span>🧘</span><span>💪</span></div>
+          <small>Built for the <b>next generation</b> of a fitter nation.</small>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="coach-bubble">
+          <div class="avatar">🤖</div>
+          <div>
+            <strong>Coach Vita</strong>
+            <p>"Hey! I'll remind you to drink water, plan your workouts, and keep you going. Ready?"</p>
+          </div>
+        </div>
+        <div class="mini-stats">
+          <div><span class="big" id="stat-recipes">26</span><small>recipes</small></div>
+          <div><span class="big" id="stat-workouts">8</span><small>programmes</small></div>
+          <div><span class="big">24/7</span><small>AI coach</small></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="logos">
+      <p>Six connected products, one platform</p>
+      <div class="row">
+        <span>📱 Member app</span><span>👩‍🏫 Instructor</span><span>🥗 Nutritionist</span><span>🏢 Gym partner</span><span>💼 Corporate</span><span>🛠️ Admin & ops</span>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <h2>Why FitMove works</h2>
+      <p>Gyms give you a place. We give you the daily habit — and the business layer around it.</p>
+    </div>
+    <div class="feature-grid">
+      <div class="feature"><span class="fi">🏠</span><h3>Today, not homework</h3><p>The main screen answers one question: what should I do today? Education supports the action, it does not replace it.</p></div>
+      <div class="feature"><span class="fi">🍽️</span><h3>Food that knows osh</h3><p>A local database with real portions — small, standard or large, homemade or restaurant. Global apps guess; we ask.</p></div>
+      <div class="feature"><span class="fi">📈</span><h3>Trends, not scale panic</h3><p>Trend weight, waist and measurements with the source and confidence shown. Never a diagnosis.</p></div>
+      <div class="feature"><span class="fi">🔄</span><h3>A plan that adapts</h3><p>The weekly check-in reviews logging, sleep and hunger before it ever cuts calories. It does not punish a missed target.</p></div>
+      <div class="feature"><span class="fi">🏆</span><h3>Consistency wins</h3><p>Leaderboards rank attendance and habits — never kilograms lost or lowest calories. That is a deliberate safety decision.</p></div>
+      <div class="feature"><span class="fi">🏢</span><h3>A business, not an app</h3><p>Coach, gym, corporate and admin portals — with permissions, consent and audit built from the first migration.</p></div>
+    </div>
+
+    <div class="block-title"><span>Questions</span><h2>Frequently asked</h2></div>
+    <div class="faq">
+      <details open>
+        <summary>Is this a calorie counter?</summary>
+        <p>No. Tracking is one module out of twenty. FitMove is a platform: a daily plan, a coach relationship, a community, discovery of gyms and events, and the portals the professionals and businesses need. The full specification is in the <code>docs/</code> folder.</p>
+      </details>
+      <details>
+        <summary>Why is Today the home screen and not education?</summary>
+        <p>People open a fitness app because they need to know what to do today. A cortisol article does not answer that. Education is one contextual three-minute card on Today, with the full library under Learn.</p>
+      </details>
+      <details>
+        <summary>Can the app tell me my cortisol is high?</summary>
+        <p>No — and it never will. Cortisol disorders are diagnosed with blood, urine or saliva tests ordered by a doctor. The app educates about stress, sleep and recovery. It does not diagnose from behaviour, photographs or body shape.</p>
+      </details>
+      <details>
+        <summary>Who can see my body photos?</summary>
+        <p>Only you, unless you grant access. Assigning a coach does not grant photo access — that is a separate consent you can revoke in one tap, and every access is written to a log you can read.</p>
+      </details>
+      <details>
+        <summary>How does a gym or employer benefit?</summary>
+        <p>Gyms get qualified leads, a management portal and eventually bookings and QR check-in. Employers get participation and aggregate wellbeing reporting — and never see an individual's weight, food logs, photos or coach conversations.</p>
+      </details>
+      <details>
+        <summary>What is actually built here?</summary>
+        <p>The member app, the instructor portal with Client 360, the admin portal with retention and churn analytics, and an operations console — all working on local or demo data. See <code>docs/19-implementation-status.md</code>.</p>
+      </details>
+    </div>
+
+    <div class="cta-band">
+      <h2>Ready to start today?</h2>
+      <p>Create a plan in about a minute — or load demo data and explore every screen.</p>
+      <button class="btn btn-primary" data-nav="today">Open FitMove →</button>
     </div>
   </section>
 
 </main>
 
+<!-- ===== bottom tab bar (mobile) ===== -->
+<nav class="tabbar" aria-label="Primary">
+  <button data-nav="today" class="on"><i>🏠</i>Today</button>
+  <button data-nav="food"><i>🍽️</i>Food</button>
+  <button data-nav="train"><i>🏋️</i>Train</button>
+  <button data-nav="progress"><i>📈</i>Progress</button>
+  <button data-nav="community"><i>👥</i>Community</button>
+</nav>
+
 <footer class="footer">
-  <p><strong>Fit<span class="accent">Move</span></strong> — Phase 0 proof of concept. Built to start a movement.</p>
+  <p><strong>Fit<span class="accent">Move</span></strong> — platform prototype. <a href="#" data-nav="about">About</a> · Specification in <code>docs/</code></p>
 </footer>
 
-<!-- toast container -->
 <div id="toasts" class="toasts"></div>
 
-<!-- data first, then logic -->
-<script src="assets/js/recipes.js"></script>
-<script src="assets/js/workouts.js"></script>
-<script src="assets/js/coach.js"></script>
-<script src="assets/js/reminders.js"></script>
-<script src="assets/js/tools.js"></script>
-<script src="assets/js/app.js"></script>
+<!-- core -->
+<script src="assets/js/core/state.js"></script>
+<script src="assets/js/core/ui.js"></script>
+<script src="assets/js/core/api.js"></script>
+<!-- data -->
+<script src="assets/js/data/foods.js"></script>
+<script src="assets/js/data/exercises.js"></script>
+<script src="assets/js/data/lessons.js"></script>
+<script src="assets/js/data/venues.js"></script>
+<script src="assets/js/data/social.js"></script>
+<script src="assets/js/data/portal.js"></script>
+<!-- member modules -->
+<script src="assets/js/modules/recipes.js"></script>
+<script src="assets/js/modules/workouts.js"></script>
+<script src="assets/js/modules/onboarding.js"></script>
+<script src="assets/js/modules/checkin.js"></script>
+<script src="assets/js/modules/today.js"></script>
+<script src="assets/js/modules/plan.js"></script>
+<script src="assets/js/modules/food.js"></script>
+<script src="assets/js/modules/train.js"></script>
+<script src="assets/js/modules/progress.js"></script>
+<script src="assets/js/modules/community.js"></script>
+<script src="assets/js/modules/discover.js"></script>
+<script src="assets/js/modules/learn.js"></script>
+<script src="assets/js/modules/payments.js"></script>
+<script src="assets/js/modules/profile.js"></script>
+<script src="assets/js/modules/coach.js"></script>
+<script src="assets/js/modules/reminders.js"></script>
+<script src="assets/js/modules/tools.js"></script>
+<!-- portals -->
+<script src="assets/js/portals/instructor.js"></script>
+<script src="assets/js/portals/admin.js"></script>
+<script src="assets/js/portals/ops.js"></script>
+<!-- shell -->
+<script src="assets/js/core/app.js"></script>
 </body>
 </html>
