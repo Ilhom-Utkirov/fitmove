@@ -1,6 +1,6 @@
 /* ===== FitMove — food database ================================================
  * Uzbekistan-first. Every food carries per-100g macros plus NAMED PORTIONS, because
- * "one plate of osh" is not a fixed number of calories.  Spec: docs/03-nutrition.md
+ * "one plate of osh" is not a fixed number of calories.  Spec: docs/spec/03-nutrition.md
  *
  *  p = protein, c = carbs, f = fat (grams per 100 g / 100 ml)
  *  portions: [{ n: name, g: grams, d: isDefault }]

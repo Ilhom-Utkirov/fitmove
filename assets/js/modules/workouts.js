@@ -85,30 +85,76 @@ const Workouts = (() => {
     return w.level === activeFilter || w.place === activeFilter || w.level === 'All levels';
   }
 
+  const myMemberId = () =>
+    (typeof Auth !== 'undefined' && Auth.current() && Auth.current().memberId) ||
+    localStorage.getItem('fitmove_member_id') || '';
+
+  /** Members see the general programmes plus their own personalized copies —
+   *  never another member's. Staff see everything. */
+  function visible() {
+    if (Store.data.ui.role !== 'member') return WORKOUTS;
+    const me = myMemberId();
+    return WORKOUTS.filter(w => !w.member_id || w.member_id === me);
+  }
+
   function render() {
     const grid = document.getElementById('workoutGrid');
-    const list = WORKOUTS.filter(match);
+    const list = visible().filter(match)
+      .slice().sort((a, b) => (b.member_id ? 1 : 0) - (a.member_id ? 1 : 0));   // personal first
     grid.innerHTML = list.map(w => `
       <div class="card has-img" data-workout="${w.id}">
-        ${UI.media(w, { tag: `${w.weeks} weeks` })}
+        ${UI.media(w, { tag: w.member_id ? '👤 personal' : `${w.weeks} weeks`, tagClass: w.member_id ? 'cal' : '' })}
         <div class="card-body">
           <h3>${UI.esc(w.name)}</h3>
           <div class="meta">
             <span class="pill lvl">${UI.esc(w.level)}</span>
             <span class="pill">📍 ${UI.esc(w.place)}</span>
             <span class="pill">${w.days}x / week</span>
+            ${w.member_id ? '<span class="pill" style="color:var(--accent)">👤 made for you</span>' : ''}
           </div>
           <p class="desc">${UI.esc(w.desc)}</p>
-          <span class="more">See program →</span>
+          <span class="more">Open tasks →</span>
         </div>
       </div>`).join('');
     grid.querySelectorAll('[data-workout]').forEach(el =>
       el.addEventListener('click', () => openWorkout(el.dataset.workout)));
   }
 
+  /* ---------- task tracking: one tick per task, per programme, per day ---------- */
+  function ticksFor(progId, date = D.today()) {
+    const all = (Store.data.logs.programmeTicks ||= {});
+    const day = (all[date] ||= {});
+    return (day[progId] ||= []);
+  }
+
+  /** One programme task: photo (or emoji), the task text, the "for you" advice,
+   *  and the big I-did-it button. */
+  function taskRow(w, item, bi, ii) {
+    const key = bi + '.' + ii;
+    const lib = typeof Content !== 'undefined' ? Content.findTask(item) : null;
+    const done = ticksFor(w.id).includes(key);
+    const img = lib ? UI.pickImg(lib) : '';
+    const advice = (lib && typeof Content !== 'undefined') ? Content.taskAdvice(lib) : [];
+    return `
+      <div class="ptask${done ? ' done' : ''}">
+        ${img ? `<img class="pt-img${lib ? ' click' : ''}" src="${UI.esc(img)}" alt="" ${lib ? `data-pt-ex="${UI.esc(lib.id)}" title="How to do it — photos, phases, technique"` : ''} onerror="this.outerHTML='<span class=&quot;pt-emo&quot;>${lib ? lib.emoji : '📌'}</span>'">`
+              : `<span class="pt-emo"${lib ? ` data-pt-ex="${UI.esc(lib.id)}" title="How to do it" style="cursor:pointer"` : ''}>${lib ? lib.emoji : '📌'}</span>`}
+        <div class="pt-tx">
+          <b>${UI.esc(item)}</b>
+          ${lib ? `<span class="tiny">${UI.esc((lib.muscles || []).join(' · '))}${lib.equip && lib.equip !== 'None' ? ' · ' + UI.esc(lib.equip) : ''}
+            ${lib.avoid && lib.avoid !== '—' ? ' · ⚠️ avoid if: ' + UI.esc(lib.avoid) : ''}</span>` : ''}
+          ${advice.map(a => `<span class="pt-adv">💡 ${a.tag !== 'everyone' ? `<b>${UI.esc(a.tag)}:</b> ` : ''}${UI.esc(a.text)}</span>`).join('')}
+        </div>
+        <button class="didit${done ? ' on' : ''}" data-didit="${key}">${done ? '✓ Done' : 'I did it'}</button>
+      </div>`;
+  }
+
   function openWorkout(id) {
     const w = WORKOUTS.find(x => x.id === id);
     if (!w) return;
+    const total = (w.blocks || []).reduce((a, b) => a + (b.items || []).length, 0);
+    const doneN = ticksFor(w.id).length;
+
     window.openModal(`
       ${UI.hero(w)}
       <h2>${w.emoji} ${UI.esc(w.name)}</h2>
@@ -117,15 +163,48 @@ const Workouts = (() => {
         <span class="pill">📍 ${w.place}</span>
         <span class="pill">${w.days}x / week</span>
         <span class="pill">${w.weeks} weeks</span>
-        <span class="pill">🎯 ${w.goal}</span>
+        <span class="pill">🎯 ${UI.esc(w.goal)}</span>
+        ${w.member_id ? `<span class="pill" style="color:var(--accent)">👤 personalized</span>` : ''}
       </div>
-      <p class="desc" style="margin:14px 0;color:var(--muted)">${w.desc}</p>
-      ${w.blocks.map(b => `
-        <h4>${b.title}</h4>
-        <ul>${b.items.map(i => `<li>${i}</li>`).join('')}</ul>`).join('')}
+      <p class="desc" style="margin:14px 0;color:var(--muted)">${UI.esc(w.desc)}</p>
+      ${total ? `
+      <div class="pt-progress">
+        <div class="between"><b id="ptCount">${doneN} / ${total} tasks done today</b><span class="tiny">ticks reset each day</span></div>
+        <div class="bar ok" style="margin-top:8px"><i id="ptBar" style="width:${UI.pct(doneN, total)}%"></i></div>
+      </div>` : ''}
+      ${(w.blocks || []).map((b, bi) => `
+        <h4>${UI.esc(b.title)}</h4>
+        <div class="pt-list">${(b.items || []).map((it, ii) => taskRow(w, it, bi, ii)).join('')}</div>`).join('')}
       <h4>Coach tips</h4>
-      <ul>${w.tips.map(t => `<li>${t}</li>`).join('')}</ul>
-    `);
+      <ul>${(w.tips || []).map(t => `<li>${UI.esc(t)}</li>`).join('')}</ul>
+    `, {
+      wide: true,
+      onMount: (r) => {
+        UI.click(r, '[data-pt-ex]', (t) => Train.openExercise(t.dataset.ptEx));
+        UI.click(r, '[data-didit]', (btn) => {
+        const key = btn.dataset.didit;
+        const ticks = ticksFor(w.id);
+        const i = ticks.indexOf(key);
+        if (i >= 0) ticks.splice(i, 1); else ticks.push(key);
+        Store.save();
+        const nowDone = i < 0;
+        btn.classList.toggle('on', nowDone);
+        btn.textContent = nowDone ? '✓ Done' : 'I did it';
+        btn.closest('.ptask').classList.toggle('done', nowDone);
+        const n = ticks.length;
+        const count = r.querySelector('#ptCount'), bar = r.querySelector('#ptBar');
+        if (count) count.textContent = `${n} / ${total} tasks done today`;
+        if (bar) bar.style.width = UI.pct(n, total) + '%';
+        if (nowDone && n === total) {
+          window.toast('🎉', 'Every task done!', `${w.name} — session complete.`);
+          if (Store.data.ui.role === 'member' && !Calc.workoutOn(D.today())) {
+            Store.addWorkout({ programmeId: w.id, title: w.name, duration: 10 + total * 3, rpe: 7, pain: false, note: 'Tracked task by task', exercises: [] });
+            window.toast('🏋️', 'Workout logged', 'It counts toward your week. +20 FitPoints.');
+          }
+        }
+        });
+      }
+    });
   }
 
   function init() {
@@ -141,5 +220,5 @@ const Workouts = (() => {
     if (s) s.textContent = WORKOUTS.length;
   }
 
-  return { init, all: () => WORKOUTS };
+  return { init, render, open: openWorkout, all: () => WORKOUTS };
 })();

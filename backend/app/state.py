@@ -148,7 +148,7 @@ def log_rows(member_id: str, state: dict[str, Any]) -> dict[str, list[dict[str, 
             "decision": c.get("decision", ""), "message": c.get("message", ""),
         })
 
-    # Photo sessions only — date + note. Never image bytes (docs/16-safety-privacy.md).
+    # Photo sessions only — date + note. Never image bytes (docs/spec/16-safety-privacy.md).
     for ph in logs.get("photos") or []:
         out["photos"].append({
             "member_id": member_id, "date": ph.get("date", ""),

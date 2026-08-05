@@ -1,6 +1,6 @@
 /* ===== FitMove — Operations portal ===========================================
  * Deliberately separate from the business admin console: infrastructure state only,
- * no member data.  Spec: docs/10-admin-operations.md
+ * no member data.  Spec: docs/spec/10-admin-operations.md
  * ============================================================================ */
 
 const Ops = (() => {

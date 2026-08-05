@@ -5,7 +5,7 @@ A small FastAPI service that gives the prototype a real backend: **the CSV datab
 coach/admin views computed server-side so the app and the dashboards can never disagree.
 
 It runs with **zero configuration** — no sheet, no API key, no database server. Out of the
-box it reads and writes the same [`data/*.csv`](../data/README.md) files the browser uses,
+box it reads and writes the same [`data/*.csv`](../guides/data-guide.md) files the browser uses,
 so a fresh clone has real, persistent data.
 
 ---
@@ -86,7 +86,7 @@ python scripts/init_sheet.py --seed --force   # replace tabs that already have r
 Restart. `/api/health` should now report `"store": "sheets"`.
 
 > The browser can read a **published** Sheet directly, with no backend and no service
-> account at all — see [`data/README.md`](../data/README.md#7-using-a-google-sheet-instead).
+> account at all — see [`docs/guides/data-guide.md`](../guides/data-guide.md#7-using-a-google-sheet-instead).
 > You only need the steps above if you want the app to *write* member data back.
 
 ### The tabs
@@ -103,7 +103,7 @@ Restart. `/api/health` should now report `"store": "sheets"`.
 That split is the real reason to use Sheets: a nutritionist can add a local dish or fix a
 portion size in the `foods` tab and it appears in the app on the next load — no deploy, no CMS.
 
-Every column is explained in [`data/README.md`](../data/README.md#4-column-reference).
+Every column is explained in [`docs/guides/data-guide.md`](../guides/data-guide.md#4-column-reference).
 Lists go in one cell separated by `|`; `portions` and `variants` accept either JSON or a
 compact form:
 
@@ -127,7 +127,7 @@ ANTHROPIC_MODEL=claude-opus-5
 Get a key at [console.anthropic.com](https://console.anthropic.com). The browser probes
 `GET /api/chat` on load and switches from the offline coach automatically.
 
-The system prompt sets hard boundaries that match [`docs/16-safety-privacy.md`](../docs/16-safety-privacy.md):
+The system prompt sets hard boundaries that match [`docs/spec/16-safety-privacy.md`](../spec/16-safety-privacy.md):
 no diagnosis, no cortisol claims, a calorie floor, and a doctor referral for injuries,
 pregnancy, diabetes or medication.
 
@@ -152,7 +152,7 @@ shows the store, the AI status and your member id.
 Serving the app *from* the backend (http://localhost:8787/) needs no configuration at all —
 same origin is detected automatically.
 
-What the bridge does ([`assets/js/core/api.js`](../assets/js/core/api.js)):
+What the bridge does ([`assets/js/core/api.js`](../../assets/js/core/api.js)):
 
 1. **content** — replaces foods/exercises/lessons/venues/challenges from the sheet
 2. **pull** — restores your member state on boot
@@ -189,11 +189,11 @@ Set `FITMOVE_API_TOKEN` in `.env` to require `Authorization: Bearer <token>` on
 ## What this is not
 
 Be clear-eyed about it — the limits are in
-[`docs/20-backend-and-hosting.md`](../docs/20-backend-and-hosting.md):
+[`docs/spec/20-backend-and-hosting.md`](../spec/20-backend-and-hosting.md):
 
 - **The token is a shared secret, not authentication.** No per-user sessions, so a coach
   endpoint cannot yet enforce "only *your* clients". Production needs the RBAC model in
-  [`docs/15-data-model-permissions.md`](../docs/15-data-model-permissions.md).
+  [`docs/spec/15-data-model-permissions.md`](../spec/15-data-model-permissions.md).
 - **No audit log.** Privileged reads of body data must be recorded before real members use this.
 - **The `users` table is not a login system.** The browser checks the password against a
   SHA-256 hash it can read; the API does not issue or verify sessions at all. Real accounts

@@ -1,5 +1,5 @@
 /* ===== FitMove — education: tracks & lessons =================================
- * Every lesson has the same nine parts (docs/07-education.md):
+ * Every lesson has the same nine parts (docs/spec/07-education.md):
  * explanation · why it matters · myth vs fact · action · quiz · related habit ·
  * sources · medical-review status · last-reviewed date.
  * A lesson without a review status does not publish.

@@ -1,5 +1,5 @@
 /* ===== FitMove — app shell: routing, roles, modal, toasts, boot ===============
- * Six products share one shell (docs/00-platform-overview.md). The role switcher
+ * Six products share one shell (docs/spec/00-platform-overview.md). The role switcher
  * exists so the whole platform can be demonstrated from one build.
  * ============================================================================ */
 
@@ -50,7 +50,11 @@ const App = (() => {
   function paintNav() {
     const role = Store.data.ui.role;
     const links = document.getElementById('navLinks');
-    links.innerHTML = NAV[role].map(([v, l]) => `<a href="#" data-nav="${v}" class="${current === v ? 'active' : ''}">${l}</a>`).join('');
+    // Portals draw their own tab bar, so a one-link centre nav is just noise — hide it.
+    const solo = NAV[role].length < 2;
+    links.innerHTML = solo ? '' : NAV[role].map(([v, l]) => `<a href="#" data-nav="${v}" class="${current === v ? 'active' : ''}">${l}</a>`).join('');
+    links.style.display = solo ? 'none' : '';
+    document.getElementById('navToggle').style.display = solo ? 'none' : '';
     document.querySelectorAll('.role-switch button').forEach(b => b.classList.toggle('on', b.dataset.role === role));
     document.querySelectorAll('.tabbar button').forEach(b => b.classList.toggle('on', b.dataset.nav === current));
     document.querySelector('.tabbar').style.display = role === 'member' ? '' : 'none';
@@ -154,6 +158,8 @@ const App = (() => {
     // The CSV database owns the content — read it before anything renders.
     // Falls back to the built-in arrays on its own if the files are unreachable.
     if (typeof Db !== 'undefined') await Db.load();
+    // Re-apply content created or edited in the browser (instructor/admin studio).
+    if (typeof Content !== 'undefined') Content.overlay();
     if (typeof Auth !== 'undefined') Auth.paint();
 
     // legacy modules that own static markup

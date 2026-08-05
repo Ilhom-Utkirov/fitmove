@@ -6,7 +6,7 @@
 > **This document is the business case.** The product specification — the six products, all twenty
 > member modules, the coaching/partner/corporate/admin/operations portals, the data model and
 > permissions, safety rules, analytics and the MVP scope — lives in [`docs/`](docs/README.md).
-> What is actually built today is listed in [`docs/19-implementation-status.md`](docs/19-implementation-status.md).
+> What is actually built today is listed in [`docs/spec/19-implementation-status.md`](docs/spec/19-implementation-status.md).
 
 ---
 

@@ -1,6 +1,6 @@
 /* ===== FitMove — community seed data: feed, groups, challenges, leaderboard =====
  * Leaderboards rank CONSISTENCY, never kilograms lost or lowest calories.
- * Spec: docs/06-community-challenges.md
+ * Spec: docs/spec/06-community-challenges.md
  * ============================================================================ */
 
 const GROUPS = [

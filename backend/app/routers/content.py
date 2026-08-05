@@ -153,7 +153,7 @@ def _lesson(r: dict[str, Any]) -> dict[str, Any]:
         "min": num(r.get("minutes"), 3), "body": r.get("body", ""), "why": r.get("why", ""),
         "myth": r.get("myth", ""), "fact": r.get("fact", ""), "action": r.get("action", ""),
         "habit": r.get("habit", ""), "sources": _list(r.get("sources")),
-        # A lesson without a review status must not publish (docs/07-education.md).
+        # A lesson without a review status must not publish (docs/spec/07-education.md).
         "review": r.get("review", ""), "reviewed": r.get("reviewed", ""),
         "warning": flag(r.get("warning")),
         "quiz": {"q": "", "o": [], "a": 0, "why": ""},

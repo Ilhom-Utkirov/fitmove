@@ -36,7 +36,7 @@ const PortalData = (() => {
       const coach = COACHES[Math.floor(r() * COACHES.length)];
       const checkinDaysAgo = Math.floor(r() * 16);
 
-      // rule-based churn score (docs/11-analytics-churn.md)
+      // rule-based churn score (docs/spec/11-analytics-churn.md)
       let pts = 0; const why = [];
       if (lastActiveDays >= 7) { pts += 30; why.push(`No app open for ${lastActiveDays} days`); }
       if (logging <= 2) { pts += 15; why.push('No food log for 4+ days'); }

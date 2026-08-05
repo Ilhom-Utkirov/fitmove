@@ -1,6 +1,6 @@
 /* ===== FitMove — Payments & membership (member module 17) =====================
  * More than one "Pay" button: plans, packages, promo codes, pause, cancel, dunning.
- * Spec: docs/12-payments.md
+ * Spec: docs/spec/12-payments.md
  * ============================================================================ */
 
 const Payments = (() => {
@@ -94,7 +94,7 @@ const Payments = (() => {
             <div class="inline"><span class="b">Click</span><span class="b">Payme</span><span class="b">Uzum</span><span class="b">Card</span></div>
             <p class="tiny mt">The architecture is provider-agnostic: one internal payment interface, providers as plug-ins,
             idempotency keys on every charge, and invoice/QR flows treated as first-class states — not just card retries.
-            See docs/12-payments.md.</p>
+            See docs/spec/12-payments.md.</p>
           </div>
         </div>
       </div>`;

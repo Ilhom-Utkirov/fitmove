@@ -8,7 +8,7 @@
 Safe to re-run: existing tabs keep their data; only missing tabs and wrong header rows
 are written. `--seed` skips any tab that already has rows unless you pass `--force`.
 
-The CSV files in data/ are the source of truth (see data/README.md). This script is
+The CSV files in data/ are the source of truth (see docs/guides/data-guide.md). This script is
 the one-way door from there into a Sheet, for when the team wants to edit together.
 """
 
@@ -35,7 +35,7 @@ def main() -> int:
               "  (copy backend/.env.example and follow the comments).\n"
               "\n"
               "  You do not need a Sheet at all to run FitMove — data/*.csv is the\n"
-              "  default store and works out of the box. See data/README.md.")
+              "  default store and works out of the box. See docs/guides/data-guide.md.")
         return 1
 
     from app.stores.sheets import SheetsStore

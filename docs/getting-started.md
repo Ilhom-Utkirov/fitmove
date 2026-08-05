@@ -5,7 +5,7 @@ app, portals for the coaches and businesses who serve those members, and an oper
 keeps the whole thing safe and measurable.
 
 This repository is a working, zero-build prototype of that platform, plus the full specification
-in [`docs/`](docs/README.md).
+in [`docs/`](README.md).
 
 ---
 
@@ -37,12 +37,12 @@ Or **Create an account** for real onboarding on an empty account.
 | `admin@fitmove.uz` | `fitmove123` | Admin portal |
 | `ops@fitmove.uz` | `fitmove123` | Operations console |
 
-They live in [`data/users.csv`](data/users.csv) — one row per person, with a SHA-256 hash
+They live in [`data/users.csv`](../data/users.csv) — one row per person, with a SHA-256 hash
 instead of the password. Anyone who signs up through the site is stored in the browser.
 
 > **This is prototype authentication, not security.** The check runs in the browser and the
 > hash is plain SHA-256, so it keeps honest people on their own account and nothing more.
-> [`data/README.md`](data/README.md#6-how-passwords-work-here) says exactly what would have
+> [`docs/guides/data-guide.md`](guides/data-guide.md#6-how-passwords-work-here) says exactly what would have
 > to change before real members use it.
 
 ---
@@ -76,14 +76,15 @@ instead of the password. Anyone who signs up through the site is stored in the b
 
 ## Specification
 
-The whole platform is written up in [`docs/`](docs/README.md) — 20 documents covering the six
+The whole platform is written up in [`docs/`](README.md) — hands-on guides (the Studio,
+programme tasks, images, deploy) plus 20 specification documents covering the six
 products, all 20 member modules, the coaching, partner, corporate, admin and operations portals,
 analytics and churn, payments, health integrations, Uzbekistan localisation, the data model and
 RBAC matrix, safety and privacy, the MVP scope for the first 100 users, and the phased roadmap.
 
-Start with [`docs/00-platform-overview.md`](docs/00-platform-overview.md).
+Start with [`docs/spec/00-platform-overview.md`](spec/00-platform-overview.md).
 For exactly what is built versus specified, see
-[`docs/19-implementation-status.md`](docs/19-implementation-status.md).
+[`docs/spec/19-implementation-status.md`](spec/19-implementation-status.md).
 
 Three rules from that spec shape a lot of this code:
 
@@ -100,7 +101,7 @@ Three rules from that spec shape a lot of this code:
 ## The database
 
 All the content — recipes, exercises, programmes, foods, gyms, lessons, accounts — lives in
-**[`data/`](data/README.md)** as CSV tables. Not in the code.
+**[`data/`](guides/data-guide.md)** as CSV tables. Not in the code.
 
 ```
 data/recipes.csv   →   edit a cell   →   refresh the browser   →   it is live
@@ -108,14 +109,14 @@ data/recipes.csv   →   edit a cell   →   refresh the browser   →   it is l
 
 No deploy, no CMS, no developer. A nutritionist can fix a portion size in Excel. That
 folder has [its own guide written for someone who has never seen a database
-before](data/README.md) — what a CSV is, the five rules, every column explained, and a
+before](guides/data-guide.md) — what a CSV is, the five rules, every column explained, and a
 full walkthrough of adding a recipe.
 
 The same tables can come from **three** places, and the app tries them in this order:
 
 | Source | When | Setup |
 |---|---|---|
-| A published **Google Sheet** | The team edits together | Paste the sheet id — [2 minutes](data/README.md#7-using-a-google-sheet-instead) |
+| A published **Google Sheet** | The team edits together | Paste the sheet id — [2 minutes](guides/data-guide.md#7-using-a-google-sheet-instead) |
 | **`data/*.csv`** | The normal case | None — it just works |
 | The built-in JS arrays | A CSV is missing or you opened the file off disk | None |
 
@@ -123,7 +124,7 @@ It never hard-fails: a broken table falls through to the next source rather than
 blank page. Run `Db.status()` in the browser console to see which one won.
 
 The Python backend reads the very same files
-([`backend/app/stores/csvfiles.py`](backend/app/stores/csvfiles.py)), so the API and the
+([`backend/app/stores/csvfiles.py`](../backend/app/stores/csvfiles.py)), so the API and the
 browser can never disagree about what a recipe is.
 
 ---
@@ -131,14 +132,14 @@ browser can never disagree about what a recipe is.
 ## Photography
 
 Every recipe, exercise, programme and gym card carries a real photograph, in
-[`assets/images/`](assets/images/). The path is a column in the CSV, so swapping a picture
+[`assets/images/`](../assets/images/). The path is a column in the CSV, so swapping a picture
 is a text edit — and a row with no picture falls back to its emoji and still looks
 deliberate.
 
 The images were fetched from [Openverse](https://openverse.org) (Flickr and Wikimedia
 Commons), filtered to licences that allow commercial use, by
-[`scripts/get-images.js`](scripts/get-images.js). Every photographer is credited in
-[`assets/images/CREDITS.md`](assets/images/CREDITS.md), which CC-BY requires. To refresh
+[`scripts/get-images.js`](../scripts/get-images.js). Every photographer is credited in
+[`docs/guides/image-credits.md`](guides/image-credits.md), which CC-BY requires. To refresh
 them: `node scripts/get-images.js --force`.
 
 ---
@@ -164,7 +165,7 @@ pip install -r requirements.txt
 python run.py
 ```
 Open **http://localhost:8787** — one process serves the app, the API and the CSV database.
-See [`backend/README.md`](backend/README.md).
+See [`docs/guides/backend-guide.md`](guides/backend-guide.md).
 
 ### Option C — With a real AI coach ⚡
 ```bash
@@ -177,7 +178,7 @@ npm start
 Open **http://localhost:8787** — Coach Vita auto-detects the backend.
 
 ### Option D — Deploy to Cloudflare Pages ☁️
-Static files plus a serverless coach. See **[`DEPLOY.md`](DEPLOY.md)**. Add `ANTHROPIC_API_KEY`
+Static files plus a serverless coach. See **[`docs/guides/deploy.md`](guides/deploy.md)**. Add `ANTHROPIC_API_KEY`
 as a secret and the real AI coach turns on with no code changes.
 
 ---
@@ -237,7 +238,7 @@ is fetched from a CDN and there is no supply chain to audit.
 
 Member state lives in `localStorage` behind `assets/js/core/state.js`, which is the single
 seam a real API replaces; its shape already matches the data model in
-[`docs/15-data-model-permissions.md`](docs/15-data-model-permissions.md). Content comes
+[`docs/spec/15-data-model-permissions.md`](spec/15-data-model-permissions.md). Content comes
 through `assets/js/core/db.js`, and the column names in `data/*.csv` are already the column
 names a SQL table would use — so moving to Postgres is a copy, not a redesign.
 

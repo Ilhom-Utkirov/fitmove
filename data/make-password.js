@@ -3,7 +3,7 @@
  *   node data/make-password.js u_sardor mySecret123
  *
  * Prints the value to paste into the `password_hash` column.
- * We never store the password itself — only this hash. See data/README.md.
+ * We never store the password itself — only this hash. See docs/guides/data-guide.md.
  */
 const crypto = require('crypto');
 

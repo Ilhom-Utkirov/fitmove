@@ -7,7 +7,7 @@ filtered to licences that permit commercial use, and fetched by `scripts/get-ima
 **CC-BY and CC-BY-SA require the photographer to be credited — this file is that credit.**
 If you swap an image out, update its row here too.
 
-62 images.
+90 images.
 
 | File | Photograph | Photographer | Licence |
 |---|---|---|---|
@@ -73,3 +73,31 @@ If you swap an image out, update its row here too.
 | `pages/learn.jpg` | [Color Healthy Vegetables for Young Children - Fun Easy Nutri](https://www.flickr.com/photos/41197088@N02/4537370916) | [nutrition education](https://www.flickr.com/photos/41197088@N02) | [CC BY-ND](https://creativecommons.org/licenses/by-nd/2.0/) |
 | `pages/today.jpg` | [Practice Yoga, Be Healthy! {EXPLORED}](https://www.flickr.com/photos/44345361@N06/4459777970) | [VinothChandar](https://www.flickr.com/photos/44345361@N06) | [CC BY](https://creativecommons.org/licenses/by/2.0/) |
 | `exercises/row_db.jpg` | [dumbbells](https://www.flickr.com/photos/25330908@N05/2393321524) | [o0bsessed](https://www.flickr.com/photos/25330908@N05) | [CC BY](https://creativecommons.org/licenses/by/2.0/) |
+| `exercises/squat_gob_2.jpg` | [Racked Overhead Kettlebell Squat 1](https://commons.wikimedia.org/w/index.php?curid=63761287) | [Taco fleur](https://commons.wikimedia.org/wiki/User:Taco_fleur) | [CC BY-SA](https://creativecommons.org/licenses/by-sa/4.0/) |
+| `exercises/squat_gob_3.jpg` | [Racked Overhead Kettlebell Squat 4 Quarter Up](https://commons.wikimedia.org/w/index.php?curid=63761284) | [Taco fleur](https://commons.wikimedia.org/wiki/User:Taco_fleur) | [CC BY-SA](https://creativecommons.org/licenses/by-sa/4.0/) |
+| `exercises/pushup_2.jpg` | [push](https://www.flickr.com/photos/36731838@N08/3474199311) | [a loves dc](https://www.flickr.com/photos/36731838@N08) | [CC BY](https://creativecommons.org/licenses/by/2.0/) |
+| `exercises/pushup_3.jpg` | [crankin' out some pushups at heeb's grocery](https://www.flickr.com/photos/61324768@N00/3229681253) | [crd!](https://www.flickr.com/photos/61324768@N00) | [CC BY-SA](https://creativecommons.org/licenses/by-sa/2.0/) |
+| `exercises/row_seat_2.jpg` | [gym Marriott Amsterdam rowing machines](https://www.flickr.com/photos/10581108@N00/20020349348) | [jencu](https://www.flickr.com/photos/10581108@N00) | [CC BY](https://creativecommons.org/licenses/by/2.0/) |
+| `exercises/row_seat_3.jpg` | [rowing machine in gym](https://www.flickr.com/photos/144996674@N06/29423707281) | [MaxBHPfitness](https://www.flickr.com/photos/144996674@N06) | [CC BY-ND](https://creativecommons.org/licenses/by-nd/2.0/) |
+| `exercises/latpull_2.jpg` | [Lat pulldown](https://www.flickr.com/photos/77574718@N00/2945530936) | [sportsandsocial](https://www.flickr.com/photos/77574718@N00) | [CC BY](https://creativecommons.org/licenses/by/2.0/) |
+| `exercises/latpull_3.jpg` | [Lat Pulldowns to Side](https://www.flickr.com/photos/121183998@N08/42084316540) | [personaltrainertoronto](https://www.flickr.com/photos/121183998@N08) | [CC BY](https://creativecommons.org/licenses/by/2.0/) |
+| `exercises/bench_2.jpg` | [Bench Press](https://www.flickr.com/photos/7252036@N05/514501365) | [Usodesita](https://www.flickr.com/photos/7252036@N05) | [CC BY](https://creativecommons.org/licenses/by/2.0/) |
+| `exercises/bench_3.jpg` | [Bench Press (Shaft)](https://www.flickr.com/photos/7252036@N05/514474258) | [Usodesita](https://www.flickr.com/photos/7252036@N05) | [CC BY](https://creativecommons.org/licenses/by/2.0/) |
+| `exercises/dl_rom_2.jpg` | [Deadlift](https://www.flickr.com/photos/22809317@N04/5086527363) | [drewgstephens](https://www.flickr.com/photos/22809317@N04) | [CC BY-SA](https://creativecommons.org/licenses/by-sa/2.0/) |
+| `exercises/dl_rom_3.jpg` | [Deadlift-phase 2](https://commons.wikimedia.org/w/index.php?curid=15013151) | [stu_spivack](https://www.flickr.com/photos/35034346243@N01) | [CC BY-SA](https://creativecommons.org/licenses/by-sa/2.0/) |
+| `exercises/lunge_2.jpg` | [Half Squat](https://www.flickr.com/photos/48395282@N03/7523105144) | [Shar Ka](https://www.flickr.com/photos/48395282@N03) | [CC BY-ND](https://creativecommons.org/licenses/by-nd/2.0/) |
+| `exercises/plank_2.jpg` | [Plank with Kettlebell](https://www.flickr.com/photos/32749811@N08/4413103009) | [bepositivelyfit](https://www.flickr.com/photos/32749811@N08) | [CC BY-SA](https://creativecommons.org/licenses/by-sa/2.0/) |
+| `exercises/press_sh_2.jpg` | [Kettle bell overhead press](https://www.flickr.com/photos/182613284@N02/48317673842) | [PTPioneer](https://www.flickr.com/photos/182613284@N02) | [CC BY](https://creativecommons.org/licenses/by/2.0/) |
+| `exercises/press_sh_3.jpg` | [How to do an Overhead Press](https://commons.wikimedia.org/w/index.php?curid=79162110) | [RangerJim](https://commons.wikimedia.org/w/index.php?title=User:RangerJim&action=edit&redlink=1) | [CC BY-SA](https://creativecommons.org/licenses/by-sa/4.0/) |
+| `exercises/row_db_2.jpg` | [Upward Row with Dumbbells](https://www.flickr.com/photos/121183998@N08/51332034766) | [personaltrainertoronto](https://www.flickr.com/photos/121183998@N08) | [CC BY](https://creativecommons.org/licenses/by/2.0/) |
+| `exercises/row_db_3.jpg` | [Bent-Over Rows](https://www.flickr.com/photos/121183998@N08/43820999051) | [personaltrainertoronto](https://www.flickr.com/photos/121183998@N08) | [CC BY](https://creativecommons.org/licenses/by/2.0/) |
+| `exercises/walk_2.jpg` | [A breezy April day felt good for a brisk walk.](https://www.flickr.com/photos/38912465@N00/17191535406) | [kennethkonica](https://www.flickr.com/photos/38912465@N00) | [CC BY-ND](https://creativecommons.org/licenses/by-nd/2.0/) |
+| `exercises/walk_3.jpg` | [Brisk Walk Putrajaya 30](https://www.flickr.com/photos/39279216@N07/8290775998) | [KELANTAN JOTTINGS](https://www.flickr.com/photos/39279216@N07) | [CC BY](https://creativecommons.org/licenses/by/2.0/) |
+| `exercises/jj_2.jpg` | [Jumping jacks for you and me!](https://www.flickr.com/photos/53326337@N00/4092321412) | [quinn.anya](https://www.flickr.com/photos/53326337@N00) | [CC BY-SA](https://creativecommons.org/licenses/by-sa/2.0/) |
+| `exercises/jj_3.jpg` | [Jumping Jack](https://www.flickr.com/photos/24949967@N08/2722833999) | [wsilver](https://www.flickr.com/photos/24949967@N08) | [CC BY](https://creativecommons.org/licenses/by/2.0/) |
+| `exercises/mtn_2.jpg` | [burpee](https://www.flickr.com/photos/38352757@N07/6336519698) | [gabzillaserrano](https://www.flickr.com/photos/38352757@N07) | [CC BY-ND](https://creativecommons.org/licenses/by-nd/2.0/) |
+| `exercises/lunge_3.jpg` | [TRX lunge Exercise](https://www.flickr.com/photos/182613284@N02/48833813488) | [PTPioneer](https://www.flickr.com/photos/182613284@N02) | [CC BY](https://creativecommons.org/licenses/by/2.0/) |
+| `exercises/plank_3.jpg` | [Plank Pose at Live the Riverfront Moonlight Yoga 2016](https://www.flickr.com/photos/54781600@N05/28420678756) | [healthiermi](https://www.flickr.com/photos/54781600@N05) | [CC BY-SA](https://creativecommons.org/licenses/by-sa/2.0/) |
+| `exercises/hipthrust_2.jpg` | [One-legged Bridge Pose](https://www.flickr.com/photos/48395282@N03/8711391009) | [Shar Ka](https://www.flickr.com/photos/48395282@N03) | [CC BY-ND](https://creativecommons.org/licenses/by-nd/2.0/) |
+| `exercises/hipthrust_3.jpg` | [Bridge Pose](https://www.flickr.com/photos/35034349275@N01/3662213337) | [Ben Brown](https://www.flickr.com/photos/35034349275@N01) | [CC BY-SA](https://creativecommons.org/licenses/by-sa/2.0/) |
+| `exercises/mtn_3.jpg` | [Crossfit Bootcamp Fitness Models - Must Link to https://thor](https://www.flickr.com/photos/143842337@N03/33149062845) | [ThoroughlyReviewed](https://www.flickr.com/photos/143842337@N03) | [CC BY](https://creativecommons.org/licenses/by/2.0/) |

@@ -1,6 +1,6 @@
 /* ===== FitMove — Discover data: gyms, coaches, nutritionists, classes, events ====
  * Curated-listing model for the pilot: verified information + "Request trial" leads.
- * No live booking until gyms pay or share commission.  Spec: docs/05-discover-marketplace.md
+ * No live booking until gyms pay or share commission.  Spec: docs/spec/05-discover-marketplace.md
  * Demo listings for Tashkent — replace with real partner records.
  * ============================================================================ */
 

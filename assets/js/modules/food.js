@@ -1,6 +1,6 @@
 /* ===== FitMove — Food / nutrition tracking (member module 5) ==================
  * Fast logging + real portions. "One plate of osh" is not a fixed number.
- * Spec: docs/03-nutrition.md
+ * Spec: docs/spec/03-nutrition.md
  * ============================================================================ */
 
 const Food = (() => {
@@ -149,7 +149,7 @@ const Food = (() => {
                 <span class="rt">${UI.n0(f.per100.kcal * (f.portions.find(p => p.d) || f.portions[0]).g / 100)} kcal<br><span class="tiny">${UI.esc((f.portions.find(p => p.d) || f.portions[0]).n)}</span></span>
               </div>`).join('') : UI.empty('🔍', 'Nothing found', 'Try a shorter word, or use Quick add.')}
           </div>`}
-        <p class="tiny mt">Barcode, photo and voice logging are specified for later phases — see docs/03-nutrition.md.</p>`,
+        <p class="tiny mt">Barcode, photo and voice logging are specified for later phases — see docs/spec/03-nutrition.md.</p>`,
         {
           wide: true,
           onMount: (r) => {

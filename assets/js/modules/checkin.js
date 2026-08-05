@@ -1,7 +1,7 @@
 /* ===== FitMove — weekly check-in (member module 7) ===========================
  * Hunger, energy, sleep, stress, adherence → weight trend → a decision.
  * The engine never punishes a missed target; it reviews the inputs first.
- * Spec: docs/03-nutrition.md  (decision table)
+ * Spec: docs/spec/03-nutrition.md  (decision table)
  * ============================================================================ */
 
 const Checkin = (() => {

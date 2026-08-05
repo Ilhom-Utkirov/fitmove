@@ -1,6 +1,6 @@
 /* ===== FitMove — My Plan / Transformation (member module 3) ===================
  * "Fat Loss" is a goal, not a page. This module supports fat loss, muscle gain,
- * maintenance, fitness and habit goals.  Spec: docs/02-transformation-body.md
+ * maintenance, fitness and habit goals.  Spec: docs/spec/02-transformation-body.md
  * ============================================================================ */
 
 const Plan = (() => {
@@ -131,7 +131,7 @@ const Plan = (() => {
     });
     return `<div class="rows">${steps.map((s, i) => `
       <div class="row-i">
-        <span class="ic" style="${s.done ? 'background:rgba(198,242,78,.15);border-color:var(--accent)' : ''}">${s.done ? '✓' : i + 1}</span>
+        <span class="ic" style="${s.done ? 'background:rgba(64,232,255,.15);border-color:var(--accent)' : ''}">${s.done ? '✓' : i + 1}</span>
         <div class="tx"><b>${Math.round(s.f * 100)}% of the way — ${UI.n1(s.kg)} kg</b>
           <span>${s.done ? 'Reached' : s.weeksAway != null && s.weeksAway > 0 ? `about ${s.weeksAway} week${s.weeksAway === 1 ? '' : 's'} away at your current rate` : 'Estimate available once the trend moves'}</span></div>
         <span class="rt">${s.done ? UI.badge('done', 'ok') : ''}</span>

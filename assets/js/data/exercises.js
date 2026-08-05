@@ -1,7 +1,7 @@
 /* ===== FitMove — exercise library + session templates =========================
  * Every exercise carries what a beginner actually needs: what it works, how to do it,
  * what goes wrong, an easier option, a harder option, a home option, and when NOT to do it.
- * Spec: docs/04-training.md
+ * Spec: docs/spec/04-training.md
  * ============================================================================ */
 
 const EXERCISES = [

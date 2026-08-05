@@ -1,6 +1,6 @@
 /* ===== FitMove — registration & onboarding (member module 1) ==================
  * Collects: goal, age, sex, height, weight, waist, activity, experience,
- * training days, food preferences, injuries, consent.  Spec: docs/01-member-app.md
+ * training days, food preferences, injuries, consent.  Spec: docs/spec/01-member-app.md
  * ============================================================================ */
 
 const Onboarding = (() => {
@@ -36,7 +36,7 @@ const Onboarding = (() => {
       <p class="small mt">Pick the one that matters most right now. You can change it any time — the plan adapts.</p>
       <div class="stack mt">
         ${Object.entries(Calc.GOALS).map(([k, g]) => `
-          <button class="c click" data-goal="${k}" style="text-align:left;border-color:${p.goal === k ? 'var(--accent)' : 'var(--line)'};background:${p.goal === k ? 'rgba(198,242,78,.07)' : ''}">
+          <button class="c click" data-goal="${k}" style="text-align:left;border-color:${p.goal === k ? 'var(--accent)' : 'var(--line)'};background:${p.goal === k ? 'rgba(64,232,255,.07)' : ''}">
             <div class="inline"><span style="font-size:24px">${g.emoji}</span>
               <div><b style="font-size:15px">${g.label}</b>
               <div class="tiny">${goalHint(k)}</div></div></div>
@@ -73,7 +73,7 @@ const Onboarding = (() => {
            [1.375, 'Lightly active', 'Some walking, 1–3 sessions a week'],
            [1.55, 'Moderately active', 'On your feet often, 3–5 sessions a week'],
            [1.725, 'Very active', 'Physical job or 6–7 sessions a week']].map(([v, t, s]) => `
-          <button class="c click" data-act="${v}" style="text-align:left;border-color:${+p.activity === v ? 'var(--accent)' : 'var(--line)'};background:${+p.activity === v ? 'rgba(198,242,78,.07)' : ''}">
+          <button class="c click" data-act="${v}" style="text-align:left;border-color:${+p.activity === v ? 'var(--accent)' : 'var(--line)'};background:${+p.activity === v ? 'rgba(64,232,255,.07)' : ''}">
             <b style="font-size:15px">${t}</b><div class="tiny">${s}</div></button>`).join('')}
       </div>
       <label class="field mt2"><span>Training experience</span>

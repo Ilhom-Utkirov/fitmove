@@ -12,7 +12,7 @@ reviewable in a pull request.
 
 Files are written UTF-8 with a BOM and CRLF endings so Excel opens them cleanly
 on Windows, which is what the people editing them actually use.
-See data/README.md for the format, and docs/20-backend-and-hosting.md for when to
+See docs/guides/data-guide.md for the format, and docs/spec/20-backend-and-hosting.md for when to
 outgrow it.
 """
 

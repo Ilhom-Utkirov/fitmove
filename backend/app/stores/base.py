@@ -4,7 +4,7 @@ This module is the seam between FitMove and whatever holds the data. `SheetsStor
 implements it against Google Sheets; `MemoryStore` implements it in a dict. A
 Postgres/D1 implementation would add one more file here and change nothing else.
 
-Column names are the same as the eventual SQL column names (docs/15-data-model-permissions.md),
+Column names are the same as the eventual SQL column names (docs/spec/15-data-model-permissions.md),
 so a Sheets → Postgres migration is a straight copy rather than a re-model.
 """
 
@@ -40,7 +40,7 @@ TABS: dict[str, list[str]] = {
         "member_id", "date", "hunger", "energy", "sleep", "stress",
         "adherence", "decision", "message",
     ],
-    # Photo *sessions* only — never image bytes. See docs/16-safety-privacy.md.
+    # Photo *sessions* only — never image bytes. See docs/spec/16-safety-privacy.md.
     "photos": ["member_id", "date", "note", "private"],
     "leads": ["date", "member_id", "venue_id", "status", "note"],
     "support": ["date", "member_id", "topic", "message", "status"],

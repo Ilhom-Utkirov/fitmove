@@ -1,6 +1,6 @@
 /* ===== FitMove — Today dashboard (member module 2) ============================
  * The home screen answers one question: "what should I do today?"
- * Education supports the action; it does not replace it.  Spec: docs/01-member-app.md
+ * Education supports the action; it does not replace it.  Spec: docs/spec/01-member-app.md
  * ============================================================================ */
 
 const Today = (() => {
@@ -70,6 +70,8 @@ const Today = (() => {
         <div class="tx"><span class="k">${UI.esc(a.k)}</span><h3>${UI.esc(a.h)}</h3><p>${UI.esc(a.p)}</p></div>
         <button class="btn btn-primary" id="tdAction">${UI.esc(a.b)} →</button>
       </div>
+
+      ${tasksCard()}
 
       <div class="grid g4 mt2">
         ${UI.tile({ k: 'Calories', icon: '🔥', v: UI.n0(tot.kcal), unit: '/ ' + UI.n0(t.kcal), sub: `${UI.n0(Math.max(0, t.kcal - tot.kcal))} left · ${Math.round(tot.p)}g protein of ${t.protein}g`, bar: UI.pct(tot.kcal, t.kcal), accent: true })}
@@ -171,6 +173,43 @@ const Today = (() => {
     wire(el, a);
   }
 
+  /* ---------- tasks assigned by the coach / admin (Studio → Member tasks) ---------- */
+  const myMemberId = () => {
+    const s = typeof Auth !== 'undefined' ? Auth.current() : null;
+    return (s && s.memberId) || localStorage.getItem('fitmove_member_id') || 'me';
+  };
+
+  function tasksCard() {
+    if (typeof Content === 'undefined') return '';
+    const me = myMemberId();
+    const list = Content.tasksFor(me);
+    if (!list.length) return '';
+    const TYPE_IC = { workout: '🏋️', nutrition: '🥗', habit: '🌱', other: '📌' };
+    const open = list.filter(t => !(t.done || {})[me]).length;
+    return `
+      <div class="c mt2" id="tdTasks">
+        <div class="between"><h4 style="margin-bottom:0">📋 From your coach</h4>
+          <span class="b ${open ? 'lime' : 'ok'}">${open ? open + ' open' : 'all done ✅'}</span></div>
+        <div class="rows mt">
+          ${list.map(t => {
+            const done = !!(t.done || {})[me];
+            const overdue = t.due && !done && t.due < D.today();
+            return `
+            <div class="row-i">
+              <button class="task-tick${done ? ' on' : ''}" data-task-done="${t.id}" title="${done ? 'Mark as not done' : 'Mark as done'}">${done ? '✓' : ''}</button>
+              <span class="ic">${TYPE_IC[t.type] || '📌'}</span>
+              <div class="tx${done ? ' done' : ''}"><b>${UI.esc(t.title)}</b>
+                <span>${t.note ? UI.esc(t.note) + ' · ' : ''}${t.createdBy ? 'from ' + UI.esc(t.createdBy) : ''}${t.due ? ' · due ' + D.short(t.due) : ''}</span></div>
+              <span class="rt">
+                ${overdue ? UI.badge('overdue', 'warn') : done ? UI.badge('done', 'ok') : ''}
+                ${t.link ? `<button class="btn btn-sm btn-ghost" data-task-open="${UI.esc(t.link)}">Open</button>` : ''}
+              </span>
+            </div>`;
+          }).join('')}
+        </div>
+      </div>`;
+  }
+
   const currentM = (k, dflt) => {
     const m = Store.data.logs.measures;
     return (m.length && m[m.length - 1][k]) || dflt;
@@ -195,6 +234,18 @@ const Today = (() => {
 
   function wire(el, a) {
     el.querySelector('#tdAction').addEventListener('click', () => { a.go(); if (a.k === 'Small win') render(); });
+    UI.click(el, '[data-task-done]', (b) => {
+      Content.taskToggle(b.dataset.taskDone, myMemberId());
+      render();
+      const t = Content.taskById(b.dataset.taskDone);
+      if (t && (t.done || {})[myMemberId()]) window.toast('🎉', 'Task complete', 'Your coach can see it is done.');
+    });
+    UI.click(el, '[data-task-open]', (b) => {
+      const id = b.dataset.taskOpen;
+      const isProgramme = typeof WORKOUTS !== 'undefined' && WORKOUTS.some(w => w.id === id);
+      window.go(isProgramme ? 'workouts' : 'recipes');
+      if (isProgramme) Workouts.open(id);
+    });
     el.querySelector('#tdCheckin').addEventListener('click', () => Checkin.open());
     UI.click(el, '[data-lesson]', (t) => Learn.openLesson(t.dataset.lesson));
     el.querySelector('#qWater').addEventListener('click', () => {

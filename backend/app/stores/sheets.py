@@ -4,7 +4,7 @@ Honest about what this is: a spreadsheet is a fine database for a pilot's *conte
 and for a few dozen members, and a bad one at scale. Sheets gives you no
 transactions, no row-level access control, and a hard request quota (roughly 60
 requests/minute/user, 300/minute/project) with a 10-million-cell ceiling per
-spreadsheet. See docs/20-backend-and-hosting.md for when to migrate and to what.
+spreadsheet. See docs/spec/20-backend-and-hosting.md for when to migrate and to what.
 
 Two consequences shape this file:
   * every read goes through a short TTL cache, because a Sheets round trip is

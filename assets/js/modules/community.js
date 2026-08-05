@@ -1,6 +1,6 @@
 /* ===== FitMove — Community, challenges & rewards (member modules 10 & 11) =====
  * Leaderboards rank consistency — never kilograms lost, calories eaten or body fat.
- * Spec: docs/06-community-challenges.md
+ * Spec: docs/spec/06-community-challenges.md
  * ============================================================================ */
 
 const Community = (() => {

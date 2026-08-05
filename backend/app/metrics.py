@@ -1,7 +1,7 @@
 """Adherence and rule-based churn risk, computed server-side.
 
 The same rules as the browser (assets/js/core/state.js → Calc.churn) and the same
-table as docs/11-analytics-churn.md, so a coach reading the dashboard and a member
+table as docs/spec/11-analytics-churn.md, so a coach reading the dashboard and a member
 reading the app never see different numbers.
 
 Deliberately rule-based, not a model: at 100 pilot users a churn model learns noise,
@@ -16,7 +16,7 @@ from typing import Any
 from .state import flag, num
 from .stores import Store
 
-# signal -> points (docs/11-analytics-churn.md)
+# signal -> points (docs/spec/11-analytics-churn.md)
 POINTS = {
     "no_app_7d": 30,
     "payment_failed": 25,

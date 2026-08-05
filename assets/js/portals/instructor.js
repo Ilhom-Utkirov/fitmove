@@ -1,6 +1,6 @@
 /* ===== FitMove — Instructor portal + Client 360 ================================
  * The system flags; the coach decides. It never draws a medical conclusion.
- * Spec: docs/08-coaching-portals.md
+ * Spec: docs/spec/08-coaching-portals.md
  * ============================================================================ */
 
 const Instructor = (() => {
@@ -20,15 +20,18 @@ const Instructor = (() => {
       <div class="seg" id="inTabs" style="margin-bottom:18px">
         <button data-t="dashboard" class="${tab === 'dashboard' ? 'on' : ''}">Dashboard</button>
         <button data-t="clients" class="${tab === 'clients' ? 'on' : ''}">Clients</button>
+        <button data-t="studio" class="${tab === 'studio' ? 'on' : ''}">✨ Studio</button>
         <button data-t="checkins" class="${tab === 'checkins' ? 'on' : ''}">Check-ins</button>
         <button data-t="calendar" class="${tab === 'calendar' ? 'on' : ''}">Calendar</button>
         <button data-t="earnings" class="${tab === 'earnings' ? 'on' : ''}">Earnings</button>
       </div>
       <div id="inBody">${
         tab === 'dashboard' ? dashboard(clients) : tab === 'clients' ? clientList(clients) :
+        tab === 'studio' ? Manage.html('instructor') :
         tab === 'checkins' ? checkins(clients) : tab === 'calendar' ? calendar(clients) : earnings(clients)}</div>`;
 
     UI.click(el, '#inTabs button', (b) => { tab = b.dataset.t; render(); });
+    Manage.wire(el, 'instructor');
     el.querySelector('#inCoach').addEventListener('change', (e) => { coachId = e.target.value; render(); });
     UI.click(el, '[data-client]', (b) => open360(b.dataset.client));
     UI.click(el, '[data-filter]', (b) => { filter = b.dataset.filter; tab = 'clients'; render(); });
@@ -133,11 +136,11 @@ const Instructor = (() => {
         D.DAYS.map((_, di) => {
           const busy = (si * 3 + di * 5) % 7 < 3;
           const c = cs[(si * 7 + di) % cs.length];
-          return `<div class="tile" style="min-height:44px;padding:7px 8px;${busy ? 'border-color:rgba(198,242,78,.35);background:rgba(198,242,78,.06)' : 'opacity:.45'}">
+          return `<div class="tile" style="min-height:44px;padding:7px 8px;${busy ? 'border-color:rgba(64,232,255,.35);background:rgba(64,232,255,.06)' : 'opacity:.45'}">
             <span class="tiny">${busy ? UI.esc(c.name.split(' ')[0]) : '—'}</span></div>`;
         }).join('')).join('')}
     </div>
-    <p class="tiny mt">A full booking calendar with client-side rescheduling is specified in docs/08-coaching-portals.md.</p></div>`;
+    <p class="tiny mt">A full booking calendar with client-side rescheduling is specified in docs/spec/08-coaching-portals.md.</p></div>`;
   }
 
   function earnings(cs) {
@@ -308,12 +311,12 @@ const Instructor = (() => {
     if (c360 === 'messages') return `
       <div class="c"><h4>Conversation</h4>
         <div class="stack">
-          ${COACH_THREAD.map(m => `<div class="c" style="${m.from === 'coach' ? 'border-color:rgba(198,242,78,.25)' : ''}">
+          ${COACH_THREAD.map(m => `<div class="c" style="${m.from === 'coach' ? 'border-color:rgba(64,232,255,.25)' : ''}">
             <b class="tiny">${m.from === 'coach' ? 'You' : c.name}</b> <span class="tiny">· ${m.when}</span>
             <p class="small mt">${UI.esc(m.text)}</p></div>`).join('')}
         </div>
         <div class="inline mt"><input class="inp" placeholder="Write a message…" style="flex:1"><button class="btn btn-primary" id="c3Send">Send</button></div>
-        <p class="tiny mt">File sharing, voice notes and video-consultation history are specified in docs/08-coaching-portals.md.</p>
+        <p class="tiny mt">File sharing, voice notes and video-consultation history are specified in docs/spec/08-coaching-portals.md.</p>
       </div>`;
 
     if (c360 === 'notes') return `
@@ -334,7 +337,7 @@ const Instructor = (() => {
         <div class="c"><h4>Membership</h4>
           <div class="kv"><dt>Package</dt><dd>Coach — monthly</dd><dt>Status</dt><dd>${c.sub}</dd>
             <dt>Payment</dt><dd>${c.payment}</dd><dt>Renews</dt><dd>${D.short(D.add(D.today(), 12))}</dd></div>
-          ${c.payment === 'failed' ? '<div class="note danger mt"><b>Payment failed.</b> Offer a pause before this becomes a cancellation — see docs/12-payments.md.</div>' : ''}
+          ${c.payment === 'failed' ? '<div class="note danger mt"><b>Payment failed.</b> Offer a pause before this becomes a cancellation — see docs/spec/12-payments.md.</div>' : ''}
         </div>
         <div class="c"><h4>Invoices</h4>
           <div class="rows">${['Jul', 'Jun', 'May'].map((m, i) => `<div class="row-i"><span class="ic">🧾</span>

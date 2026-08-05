@@ -18,7 +18,7 @@ Two questions this document answers:
 | Sessions & rate limits | **Cloudflare KV** | Cheap, edge-local |
 
 Sheets and a real database are not competing — they hold different things. The Python
-backend in [`backend/`](../backend/README.md) implements the Sheets half today, behind an
+backend in [`backend/`](../guides/backend-guide.md) implements the Sheets half today, behind an
 interface (`backend/app/stores/`) that a Postgres store slots into without touching a router.
 
 ---
@@ -57,7 +57,7 @@ So: *"Cloudflare + GitHub + Postgres, no server"* — **yes**, via route 1 or 2.
 
 For this product, at this stage, **D1 is the better first choice**: it's a native binding
 (no connection strings, no extra vendor), it's SQL so the schema in
-[`docs/15-data-model-permissions.md`](15-data-model-permissions.md) ports directly, and there
+[`docs/spec/15-data-model-permissions.md`](15-data-model-permissions.md) ports directly, and there
 is no cold-start penalty on a Worker. Move to Postgres when you actually need something D1
 lacks — heavy concurrent writes, Postgres-specific extensions, or a data team that wants to
 plug in existing tooling.
@@ -113,7 +113,7 @@ a server.
 | 300–800 ms per API call | Every read is slow; caching is mandatory, and caching means staleness |
 | No real indexes | Filtering means reading the whole tab into memory |
 
-The access-control row is the one that actually decides it. [`docs/16-safety-privacy.md`](16-safety-privacy.md)
+The access-control row is the one that actually decides it. [`docs/spec/16-safety-privacy.md`](16-safety-privacy.md)
 requires that body photos and measurements be visible only to a professional the member has
 explicitly granted, with every read logged. **A spreadsheet cannot express that.** Sharing the
 sheet with a coach shares every member in it.
@@ -132,7 +132,7 @@ move is a copy, not a re-model.
 
 ## Suggested D1 schema (Phase 1)
 
-The subset that matters, from [`docs/15-data-model-permissions.md`](15-data-model-permissions.md).
+The subset that matters, from [`docs/spec/15-data-model-permissions.md`](15-data-model-permissions.md).
 Column names match the Sheets tabs so the pilot data ports directly.
 
 ```sql

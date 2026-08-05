@@ -1,7 +1,7 @@
 /* ===== FitMove — client state, plan maths and demo seeding =====================
  * Everything the member app knows lives here, in localStorage.
  * A real deployment replaces this module with API calls; the shape stays the same.
- * Spec: docs/15-data-model-permissions.md
+ * Spec: docs/spec/15-data-model-permissions.md
  * ============================================================================ */
 
 /* ---------- date helpers (exposed as D) ---------- */
@@ -11,8 +11,11 @@ const D = {
   add(dateKey, days) { const d = new Date(dateKey + 'T00:00:00'); d.setDate(d.getDate() + days); return D.key(d); },
   diff(a, b) { return Math.round((new Date(b + 'T00:00:00') - new Date(a + 'T00:00:00')) / 86400000); },
   dow(dateKey) { return (new Date(dateKey + 'T00:00:00').getDay() + 6) % 7; },   // Mon = 0
-  short(dateKey) { return new Date(dateKey + 'T00:00:00').toLocaleDateString(undefined, { day: 'numeric', month: 'short' }); },
-  long(dateKey) { return new Date(dateKey + 'T00:00:00').toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' }); },
+  // Dates come from the browser in the active language rather than the dictionary,
+  // so month and weekday names decline correctly in Uzbek and Russian.
+  loc() { return typeof I18n !== 'undefined' ? I18n.locale() : undefined; },
+  short(dateKey) { return new Date(dateKey + 'T00:00:00').toLocaleDateString(D.loc(), { day: 'numeric', month: 'short' }); },
+  long(dateKey) { return new Date(dateKey + 'T00:00:00').toLocaleDateString(D.loc(), { weekday: 'long', day: 'numeric', month: 'long' }); },
   DAYS: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
 };
 
@@ -224,7 +227,7 @@ const Store = (() => {
 })();
 
 /* ===== plan maths & derived metrics ========================================
- * Spec: docs/02-transformation-body.md, docs/11-analytics-churn.md
+ * Spec: docs/spec/02-transformation-body.md, docs/spec/11-analytics-churn.md
  * ========================================================================= */
 const Calc = (() => {
   const GOALS = {
@@ -359,7 +362,7 @@ const Calc = (() => {
     return !last || D.diff(last.date, D.today()) >= 7;
   }
 
-  /* ---------- weekly check-in decision engine (docs/03-nutrition.md) ---------- */
+  /* ---------- weekly check-in decision engine (docs/spec/03-nutrition.md) ---------- */
   function checkinDecision(answers) {
     const rate = weeklyRate(14);
     const logging = loggedDays(7);
@@ -398,7 +401,7 @@ const Calc = (() => {
     };
   }
 
-  /* ---------- rule-based churn risk (docs/11-analytics-churn.md) ---------- */
+  /* ---------- rule-based churn risk (docs/spec/11-analytics-churn.md) ---------- */
   function churn() {
     let pts = 0; const why = [];
     const daysSinceFood = (() => { for (let i = 0; i < 30; i++) if ((Store.data.logs.food[D.add(D.today(), -i)] || []).length) return i; return 30; })();

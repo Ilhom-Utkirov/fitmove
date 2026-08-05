@@ -6,7 +6,7 @@
  *   localStorage     anybody who signs up in the browser
  *
  * We store a SHA-256 hash of "<user_id>:<password>", never the password itself.
- * How to add an account by hand: data/README.md, section 6.
+ * How to add an account by hand: docs/guides/data-guide.md, section 6.
  *
  * ---------------------------------------------------------------------------
  * BE CLEAR ABOUT WHAT THIS IS. This is prototype authentication for a demo:
@@ -14,7 +14,7 @@
  * or argon2, and anyone who can read the repository can read users.csv. It
  * keeps honest people on their own account — it is not a security boundary.
  * Before real members use this, move the check server-side with real sessions
- * (docs/16-safety-privacy.md).
+ * (docs/spec/16-safety-privacy.md).
  * ========================================================================== */
 
 const Auth = (() => {

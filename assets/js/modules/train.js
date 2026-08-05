@@ -1,5 +1,5 @@
 /* ===== FitMove — Train: programme, workout logger, library, analytics =========
- * Spec: docs/04-training.md
+ * Spec: docs/spec/04-training.md
  * ============================================================================ */
 
 const Train = (() => {
@@ -65,13 +65,22 @@ const Train = (() => {
         <div class="rows">${s.items.map(it => {
           const ex = ExDB.byId(it.ex);
           return `<div class="row-i click" data-ex="${ex.id}">
-            <span class="ic">${ex.emoji}</span>
+            ${exPhoto(ex)}
             <div class="tx"><b>${UI.esc(ex.name)}</b><span>${ex.muscles.join(' · ')} · ${UI.esc(ex.equip)}</span></div>
             <span class="rt">${it.sets} × ${UI.esc(it.reps)}<br><span class="tiny">${prevText(ex.id)}</span></span>
           </div>`;
         }).join('')}</div>
       </div>
       ${weekStrip()}`;
+  }
+
+  /** A proper photo in list rows — not a small icon. Falls back to the emoji. */
+  function exPhoto(ex, cls = '') {
+    const img = UI.pickImg(ex);
+    return img
+      ? `<img class="ex-photo ${cls}" src="${UI.esc(img)}" alt="" loading="lazy"
+           onerror="this.outerHTML='<span class=&quot;ex-photo emo ${cls}&quot;>${ex.emoji || '🏋️'}</span>'">`
+      : `<span class="ex-photo emo ${cls}">${ex.emoji || '🏋️'}</span>`;
   }
 
   function weekStrip() {
@@ -133,7 +142,8 @@ const Train = (() => {
       <div id="lgBody">${session.items.map((it, i) => {
         const prev = lastPerformance(it.exId);
         return `<div class="exbox">
-          <header><b>${UI.esc(it.name)}</b>
+          <header>
+            <span class="inline" style="gap:10px">${exPhoto(ExDB.byId(it.exId) || {}, 'sm')}<b>${UI.esc(it.name)}</b></span>
             <span class="inline" style="gap:6px">
               <span class="tiny">target ${UI.esc(it.target)}</span>
               <button class="btn btn-sm btn-ghost" data-info="${it.exId}">?</button>
@@ -255,26 +265,198 @@ const Train = (() => {
       </div>`).join('')}</div></div>`;
   }
 
-  /* ---------------- library ---------------- */
-  function libraryTab() {
-    return `<div class="card-grid">${EXERCISES.map(e => `
+  /* ---------------- library: exercise intelligence ----------------
+   * Search + filters + a clickable muscle explorer coloured by this week's
+   * training load. Every count comes from logged sets — never invented. */
+  let libQ = '', libRegion = 'All', libEquip = 'All', libLevel = 'All';
+
+  const REGIONS = {
+    Shoulders: ['Shoulders'], Chest: ['Chest'], Arms: ['Biceps', 'Triceps'],
+    Back: ['Back'], Core: ['Core'], Glutes: ['Glutes'],
+    Legs: ['Quads', 'Hamstrings', 'Legs', 'Calves'], Cardio: ['Heart', 'Full body'],
+  };
+  const regionOf = (muscle) => Object.keys(REGIONS).find(k => REGIONS[k].includes(muscle)) || null;
+
+  /** Sets completed per region over the last 7 days, from the workout log. */
+  function weeklyLoad() {
+    const from = D.add(D.today(), -6);
+    const load = {};
+    Store.data.logs.workouts.filter(w => w.date >= from).forEach(w => w.exercises.forEach(e => {
+      const ex = EXERCISES.find(x => x.name === e.name);
+      const sets = e.sets.filter(s => s.done).length;
+      (ex ? ex.muscles : []).forEach(m => { const rg = regionOf(m); if (rg) load[rg] = (load[rg] || 0) + sets; });
+    }));
+    return load;
+  }
+  const loadColor = (n) => !n ? 'rgba(255,255,255,.07)'
+    : n <= 3 ? 'rgba(64,232,255,.4)' : n <= 9 ? 'rgba(52,227,155,.55)'
+    : n <= 15 ? 'rgba(255,170,60,.6)' : 'rgba(255,110,110,.65)';
+
+  /* The explorer draws over the FitMove model photo when it exists
+   * (assets/images/models/model_front.jpg + model_back.jpg, 2:3 portrait —
+   * see docs/guides/images-guide.md) and falls back to the abstract holo
+   * figure when it does not. Regions glow by this week's logged sets. */
+  function bodyMap() {
+    const load = weeklyLoad();
+    const R = (region, x, y, w, h, rx = 5) =>
+      `<rect data-region="${region}" x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}"
+        class="bm${libRegion === region ? ' on' : ''}" style="fill:${libRegion === region ? 'rgba(255,170,60,.55)' : loadColor(load[region])}">
+        <title>${region} — ${load[region] || 0} sets this week</title></rect>`;
+    const fig = (side, inner) => `
+      <div class="bm-fig">
+        <img src="assets/images/models/model_${side}.jpg" alt=""
+             onerror="this.closest('.bm-fig').classList.add('no-photo')">
+        <svg viewBox="0 0 100 150" class="bm-svg" role="img" aria-label="${side} body — click a region to filter" preserveAspectRatio="none">
+          <circle cx="50" cy="13" r="8" class="bm-head"/>
+          ${inner}
+        </svg>
+        <span class="bm-side">${side}</span>
+      </div>`;
+    return `
+      <div class="inline" style="gap:14px;justify-content:center;align-items:flex-start">
+        ${fig('front', `
+          ${R('Shoulders', 23, 25, 15, 10)}${R('Shoulders', 62, 25, 15, 10)}
+          ${R('Chest', 36, 27, 28, 16)}
+          ${R('Cardio', 41, 30, 7, 7, 3.5)}
+          ${R('Arms', 15, 38, 11, 34)}${R('Arms', 74, 38, 11, 34)}
+          ${R('Core', 37, 46, 26, 22)}
+          ${R('Legs', 34, 72, 14, 52)}${R('Legs', 52, 72, 14, 52)}`)}
+        ${fig('back', `
+          ${R('Back', 36, 26, 28, 26)}
+          ${R('Arms', 15, 38, 11, 34)}${R('Arms', 74, 38, 11, 34)}
+          ${R('Glutes', 36, 55, 28, 15)}
+          ${R('Legs', 34, 73, 14, 34)}${R('Legs', 52, 73, 14, 34)}
+          ${R('Legs', 36, 110, 12, 26)}${R('Legs', 52, 110, 12, 26)}`)}
+      </div>`;
+  }
+
+  function libMatch(e) {
+    const q = libQ.trim().toLowerCase();
+    if (q && !(e.name.toLowerCase().includes(q) || e.muscles.join(' ').toLowerCase().includes(q))) return false;
+    if (libRegion !== 'All' && !e.muscles.some(m => (REGIONS[libRegion] || []).includes(m))) return false;
+    const eq = e.equip.toLowerCase();
+    if (libEquip === 'Bodyweight' && !eq.startsWith('none') && !/shoes|trainers|mat/.test(eq)) return false;
+    if (libEquip !== 'All' && libEquip !== 'Bodyweight' && !eq.includes(libEquip.toLowerCase())) return false;
+    if (libLevel !== 'All' && e.level !== libLevel) return false;
+    return true;
+  }
+
+  function libGrid() {
+    const list = EXERCISES.filter(libMatch);
+    if (!list.length) return UI.empty('🔍', 'No exercise matches', 'Loosen a filter or clear the search.');
+    return list.map(e => `
       <div class="card has-img" data-ex="${e.id}">
-        ${UI.media(e, { tag: e.level })}
+        ${UI.media(e, { tag: (e.photos && e.photos.length ? '📸 ' + e.photos.length + ' · ' : '') + e.level })}
         <div class="card-body">
           <h3>${UI.esc(e.name)}</h3>
           <div class="meta"><span class="pill">${UI.esc(e.equip)}</span></div>
           <p class="desc">${e.muscles.map(m => UI.esc(m)).join(' · ')}</p>
           <span class="more">How to do it →</span>
         </div>
-      </div>`).join('')}</div>`;
+      </div>`).join('');
+  }
+
+  function libraryTab() {
+    const load = weeklyLoad();
+    const sel = libRegion !== 'All' ? libRegion : null;
+    return `
+      <div class="lib-wrap">
+        <div class="c">
+          <h4>Muscle explorer</h4>
+          ${bodyMap()}
+          <div class="tiny mt" style="text-align:center">
+            ${sel ? `<b style="color:var(--accent)">${sel}</b> · ${load[sel] || 0} sets this week ·
+              ${EXERCISES.filter(e => e.muscles.some(m => REGIONS[sel].includes(m))).length} exercises
+              · <a href="#" data-region="All">clear ✕</a>`
+            : 'Click a body region to filter · colour = this week\'s logged sets'}
+          </div>
+          <div class="inline mt" style="justify-content:center;gap:10px">
+            <span class="tiny"><i class="bm-dot" style="background:rgba(255,255,255,.15)"></i> none</span>
+            <span class="tiny"><i class="bm-dot" style="background:rgba(64,232,255,.6)"></i> light</span>
+            <span class="tiny"><i class="bm-dot" style="background:rgba(52,227,155,.7)"></i> balanced</span>
+            <span class="tiny"><i class="bm-dot" style="background:rgba(255,170,60,.75)"></i> high</span>
+            <span class="tiny"><i class="bm-dot" style="background:rgba(255,110,110,.8)"></i> very high</span>
+          </div>
+          <p class="tiny mt" style="text-align:center">A training-planning indicator from your logged sets — not a recovery diagnosis.</p>
+        </div>
+        <div>
+          <div class="inline" style="margin-bottom:12px;gap:8px">
+            <input class="inp" id="libSearch" placeholder="🔍 Search exercises or muscles…" value="${UI.esc(libQ)}" style="flex:2;min-width:180px">
+            <select class="inp" id="libEquip" style="width:auto">${['All', 'Bodyweight', 'Dumbbell', 'Barbell', 'Machine', 'Band'].map(o =>
+              `<option${libEquip === o ? ' selected' : ''}>${o}</option>`).join('')}</select>
+            <select class="inp" id="libLevel" style="width:auto">${['All', 'Beginner', 'Intermediate', 'Advanced'].map(o =>
+              `<option${libLevel === o ? ' selected' : ''}>${o}</option>`).join('')}</select>
+          </div>
+          <div class="chipset" style="margin-bottom:12px">
+            ${['All', ...Object.keys(REGIONS)].map(k => `<button class="chip${libRegion === k ? ' on' : ''}" data-region="${k}">${k}</button>`).join('')}
+          </div>
+          <div class="card-grid" id="libGrid" style="grid-template-columns:repeat(2,1fr)">${libGrid()}</div>
+        </div>
+      </div>`;
+  }
+
+  /** The demonstration: the task's photo sequence as a phase player.
+   *  ≥3 photos = Start / Movement / Finish; falls back to the single photo. */
+  function player(e) {
+    const seq = (e.photos && e.photos.length ? e.photos : [UI.pickImg(e)]).filter(Boolean);
+    if (!seq.length) return '';
+    // a photo named …mistake… becomes the red "what NOT to do" phase
+    const isBad = (src) => /mistake|_x\./i.test(src);
+    const moves = seq.filter(s => !isBad(s)).length;
+    let k = -1;
+    const labels = seq.map((s) => {
+      if (isBad(s)) return '✗ Mistake';
+      k++;
+      return moves < 2 ? 'Demo' : k === 0 ? 'Start' : k === moves - 1 ? 'Finish' : moves === 3 ? 'Movement' : 'Phase ' + (k + 1);
+    });
+    return `
+      <div class="exp" id="expPlayer" data-n="${seq.length}">
+        <div class="exp-stage">
+          ${seq.map((s, i) => `<img src="${UI.esc(s)}" alt="${UI.esc(e.name)} — ${labels[i]}" class="${i === 0 ? 'on' : ''}" data-exp-img="${i}" onerror="this.remove()">`).join('')}
+          <span class="exp-phase" id="expPhase">${labels[0]}</span>
+        </div>
+        ${seq.length > 1 ? `<div class="exp-timeline" id="expTimeline">
+          ${seq.map((s, i) => `<button data-exp-go="${i}" class="${i === 0 ? 'on' : ''}${isBad(s) ? ' bad' : ''}"><i></i>${labels[i]}</button>`).join('')}
+        </div>` : ''}
+      </div>`;
+  }
+
+  function wirePlayer(r, e) {
+    const box = r.querySelector('#expPlayer'); if (!box) return;
+    const seq = box.querySelectorAll('[data-exp-img]');
+    if (seq.length < 2) return;
+    const label = (i) => box.querySelector(`[data-exp-go="${i}"]`).textContent;
+    let at = 0;
+    const show = (i) => {
+      at = (i + seq.length) % seq.length;
+      seq.forEach((img, k) => img.classList.toggle('on', k === at));
+      box.querySelectorAll('[data-exp-go]').forEach((b, k) => b.classList.toggle('on', k === at));
+      const btn = box.querySelector(`[data-exp-go="${at}"]`);
+      const phase = r.querySelector('#expPhase');
+      phase.textContent = label(at);
+      phase.classList.toggle('bad', !!(btn && btn.classList.contains('bad')));
+    };
+    UI.click(r, '[data-exp-go]', (b) => { show(+b.dataset.expGo); manual = true; });
+    // loop the demonstration, unless the user prefers reduced motion or scrubs by hand
+    let manual = false;
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const timer = setInterval(() => {
+        if (!box.isConnected) return clearInterval(timer);   // modal closed
+        if (!manual) show(at + 1);
+      }, 1300);
+      box.addEventListener('mouseenter', () => { manual = true; });
+      box.addEventListener('mouseleave', () => { manual = false; });
+    }
   }
 
   function openExercise(id) {
     const e = ExDB.byId(id); if (!e) return;
+    const advice = typeof Content !== 'undefined' ? Content.taskAdvice(e) : [];
     window.openModal(`
-      ${UI.hero(e)}
+      ${player(e)}
       <h2>${e.emoji} ${UI.esc(e.name)}</h2>
       <div class="meta"><span class="pill lvl">${e.level}</span><span class="pill">${UI.esc(e.equip)}</span>${e.muscles.map(m => `<span class="pill">${m}</span>`).join('')}</div>
+      ${advice.length ? advice.map(a => `<div class="pt-adv mt">💡 ${a.tag !== 'everyone' ? `<b>${UI.esc(a.tag)}:</b> ` : ''}${UI.esc(a.text)}</div>`).join('') : ''}
       <h4>How to do it</h4><ol>${e.how.map(s => `<li>${UI.esc(s)}</li>`).join('')}</ol>
       <h4>Common mistakes</h4><ul>${e.mistakes.map(s => `<li>${UI.esc(s)}</li>`).join('')}</ul>
       <div class="grid g3 mt">
@@ -283,7 +465,8 @@ const Train = (() => {
         <div class="c"><h4>At home</h4><p class="small">${UI.esc(e.home)}</p></div>
       </div>
       <div class="note warn mt"><b>When not to do it:</b> ${UI.esc(e.avoid)}</div>
-      <p class="tiny mt">Video demonstrations are part of the exercise-library spec (docs/04-training.md) and are added with the coach content pack.</p>`);
+      <p class="tiny mt">The demonstration is a photo sequence — scrub the phases below it or let it loop. Photos: docs/guides/images-guide.md.</p>`,
+      { onMount: (r) => wirePlayer(r, e) });
   }
 
   /* ---------------- stats ---------------- */
@@ -324,7 +507,7 @@ const Train = (() => {
           <span class="rt">${x.e} kg</span></div>`).join('') || '<p class="small">Bodyweight work only so far — records appear once you log weighted sets.</p>'}
         </div>
       </div>
-      <div class="note mt2"><b>Camera-based form analysis</b> is deliberately not in this build. Wrong form feedback is a safety problem — see docs/04-training.md.</div>`;
+      <div class="note mt2"><b>Camera-based form analysis</b> is deliberately not in this build. Wrong form feedback is a safety problem — see docs/spec/04-training.md.</div>`;
   }
 
   /* ---------------- programmes ---------------- */
@@ -350,6 +533,17 @@ const Train = (() => {
     const again = el.querySelector('#trAgain');
     if (again) again.addEventListener('click', startSession);
     UI.click(el, '[data-ex]', (b) => openExercise(b.dataset.ex));
+    UI.click(el, '[data-region]', (b, e) => { e.preventDefault(); libRegion = b.dataset.region; render(); });
+    const search = el.querySelector('#libSearch');
+    if (search) search.addEventListener('input', () => {
+      libQ = search.value;
+      const grid = el.querySelector('#libGrid');
+      if (grid) grid.innerHTML = libGrid();     // repaint just the grid so typing keeps focus
+    });
+    const eqSel = el.querySelector('#libEquip');
+    if (eqSel) eqSel.addEventListener('change', () => { libEquip = eqSel.value; render(); });
+    const lvSel = el.querySelector('#libLevel');
+    if (lvSel) lvSel.addEventListener('change', () => { libLevel = lvSel.value; render(); });
     UI.click(el, '[data-w]', (b) => {
       const w = Store.data.logs.workouts.find(x => x.id === b.dataset.w);
       window.openModal(`<h2>${UI.esc(w.title)}</h2><div class="meta"><span class="pill">${D.long(w.date)}</span><span class="pill">${w.duration} min</span><span class="pill lvl">RPE ${w.rpe || '—'}</span>${w.pain ? '<span class="pill" style="color:var(--danger)">pain flagged</span>' : ''}</div>

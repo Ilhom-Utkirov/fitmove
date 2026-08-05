@@ -1,6 +1,6 @@
 /* ===== FitMove — Profile, privacy & support (member module 20) ================
  * Separate revocable consents, an access log, export, delete, blocking, support.
- * Spec: docs/16-safety-privacy.md
+ * Spec: docs/spec/16-safety-privacy.md
  * ============================================================================ */
 
 const Profile = (() => {
@@ -224,7 +224,7 @@ const Profile = (() => {
       <p class="small">Running <b>local-only</b> — everything is in this browser.</p>
       <p class="tiny mt">To connect the Python API (Google Sheets store + real AI coach), start it and run
         <code class="mono">localStorage.setItem('fitmove_api_base','http://localhost:8787')</code> in the console,
-        then reload. See <code class="mono">backend/README.md</code>.</p>
+        then reload. See <code class="mono">docs/guides/backend-guide.md</code>.</p>
     </div>`;
     return `<div class="c">
       <h4>Backend <span class="b ok">connected</span></h4>

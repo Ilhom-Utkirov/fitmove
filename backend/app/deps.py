@@ -3,7 +3,7 @@
 The token check below is a shared secret, not real authentication — good enough to
 keep a pilot dashboard off the open internet, not good enough for production.
 Production needs per-user sessions and the RBAC model in
-docs/15-data-model-permissions.md, where a coach can only read *their* clients.
+docs/spec/15-data-model-permissions.md, where a coach can only read *their* clients.
 """
 
 from __future__ import annotations

@@ -182,13 +182,36 @@ const Recipes = (() => {
         <div><strong>${r.c}g</strong><small>carbs</small></div>
         <div><strong>${r.f}g</strong><small>fat</small></div>
       </div>
-      <h4>Ingredients</h4>
-      <ul>${r.ingredients.map(i => `<li>${i}</li>`).join('')}</ul>
-      <h4>Method</h4>
-      <ol>${r.steps.map(s => `<li>${s}</li>`).join('')}</ol>
+
+      <div class="between mt2"><h4 style="margin:0">🛒 Ingredients</h4><span class="tiny">tap to tick off while you shop or prep</span></div>
+      <div class="ck-list">
+        ${r.ingredients.map((it, i) => `
+          <button class="ck-row" data-ck-ing="${i}">
+            <span class="ck-box"></span><span class="ck-tx">${UI.esc(it)}</span>
+          </button>`).join('')}
+      </div>
+
+      <div class="between mt2"><h4 style="margin:0">👨‍🍳 How to cook</h4><b class="tiny" id="ckProgress">step 0 of ${r.steps.length}</b></div>
+      <div class="ck-list">
+        ${r.steps.map((s, i) => `
+          <button class="ck-row step" data-ck-step="${i}">
+            <span class="ck-no">${i + 1}</span><span class="ck-tx">${UI.esc(s)}</span><span class="ck-box"></span>
+          </button>`).join('')}
+      </div>
+
       <h4>Tags</h4>
-      <div class="meta">${r.tags.map(t => `<span class="pill">#${t}</span>`).join('')}</div>
-    `);
+      <div class="meta">${r.tags.map(t => `<span class="pill">#${UI.esc(t)}</span>`).join('')}</div>
+    `, {
+      onMount: (m) => {
+        const paint = () => {
+          const done = m.querySelectorAll('[data-ck-step].on').length;
+          m.querySelector('#ckProgress').textContent = `step ${done} of ${r.steps.length}`;
+          if (done === r.steps.length && r.steps.length) window.toast('🍽️', 'Cooked!', `${r.name} — enjoy. Log it under Food.`);
+        };
+        UI.click(m, '[data-ck-ing]', (b) => b.classList.toggle('on'));
+        UI.click(m, '[data-ck-step]', (b) => { b.classList.toggle('on'); paint(); });
+      }
+    });
   }
 
   function init() {
@@ -204,5 +227,5 @@ const Recipes = (() => {
     if (s) s.textContent = RECIPES.length;
   }
 
-  return { init, suggest: (cat) => cat ? RECIPES.filter(r => r.cat === cat) : RECIPES };
+  return { init, render, suggest: (cat) => cat ? RECIPES.filter(r => r.cat === cat) : RECIPES };
 })();

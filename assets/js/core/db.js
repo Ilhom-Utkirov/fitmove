@@ -12,7 +12,7 @@
  * and every column it defines wins — but a row keeps any rich fields from the
  * built-in copy that a flat CSV cannot express (a gym's timetable, a lesson's quiz).
  *
- * Editing guide for non-developers: data/README.md
+ * Editing guide for non-developers: docs/guides/data-guide.md
  * ============================================================================ */
 
 const Db = (() => {
@@ -95,15 +95,21 @@ const Db = (() => {
     }),
     exercises: (r) => ({
       id: r.id, name: r.name, emoji: text(r.emoji, '🏋️'), image: r.image || '',
+      image_m: r.image_m || '', image_f: r.image_f || '',
       muscles: list(r.muscles), equip: text(r.equip, 'None'), level: text(r.level, 'Beginner'),
       how: list(r.how), mistakes: list(r.mistakes),
       easier: r.easier, harder: r.harder, home: r.home, avoid: text(r.avoid, '—'),
+      adapt: list(r.adapt),                  // "50+: step instead of jump | higher-weight: …"
+      photos: list(r.photos),                // demonstration sequence, ≥3 photos per task
+
     }),
     programmes: (r) => ({
       id: r.id, name: r.name, emoji: text(r.emoji, '🏋️'), image: r.image || '',
+      image_m: r.image_m || '', image_f: r.image_f || '',
       level: text(r.level, 'Beginner'), place: text(r.place, 'Home'),
       days: num(r.days, 3), weeks: num(r.weeks, 4), goal: r.goal, equip: text(r.equip, 'None'),
       desc: r.desc, tips: list(r.tips), blocks: [],
+      member_id: r.member_id || '',          // set = personalized copy for one member
     }),
     foods: (r) => ({
       id: r.id, name: r.name, alt: r.alt || '', emoji: text(r.emoji, '🍽️'), cat: text(r.cat, 'intl'),
@@ -222,5 +228,5 @@ const Db = (() => {
 
   const status = () => ({ source, rows: Object.assign({}, loaded), problems: problems.slice() });
 
-  return { load, table, status, parseCsv, toObjects };
+  return { load, table, status, parseCsv, toObjects, MAP };
 })();

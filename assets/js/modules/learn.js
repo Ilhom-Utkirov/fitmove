@@ -1,6 +1,6 @@
 /* ===== FitMove — Learn: education hub (member module 12) ======================
  * A learning system, not a blog. Every lesson carries a medical-review status.
- * Spec: docs/07-education.md
+ * Spec: docs/spec/07-education.md
  * ============================================================================ */
 
 const Learn = (() => {

@@ -83,21 +83,21 @@ UTF-8 is what keeps `Lag'mon`, `ko'k choy` and emoji readable. In Excel:
 
 | File | One row = | Rows |
 |---|---|---|
-| [`recipes.csv`](recipes.csv) | one healthy recipe | 26 |
-| [`exercises.csv`](exercises.csv) | one exercise, with coaching notes | 14 |
-| [`programmes.csv`](programmes.csv) | one workout programme | 8 |
-| [`programme_blocks.csv`](programme_blocks.csv) | one section inside a programme | 19 |
-| [`foods.csv`](foods.csv) | one food, for calorie logging | 60 |
-| [`venues.csv`](venues.csv) | one gym or studio | 6 |
-| [`tracks.csv`](tracks.csv) | one education topic | 5 |
-| [`lessons.csv`](lessons.csv) | one 3-minute lesson | 12 |
-| [`challenges.csv`](challenges.csv) | one community challenge | 6 |
+| [`recipes.csv`](../../data/recipes.csv) | one healthy recipe | 26 |
+| [`exercises.csv`](../../data/exercises.csv) | one exercise, with coaching notes | 14 |
+| [`programmes.csv`](../../data/programmes.csv) | one workout programme | 8 |
+| [`programme_blocks.csv`](../../data/programme_blocks.csv) | one section inside a programme | 19 |
+| [`foods.csv`](../../data/foods.csv) | one food, for calorie logging | 60 |
+| [`venues.csv`](../../data/venues.csv) | one gym or studio | 6 |
+| [`tracks.csv`](../../data/tracks.csv) | one education topic | 5 |
+| [`lessons.csv`](../../data/lessons.csv) | one 3-minute lesson | 12 |
+| [`challenges.csv`](../../data/challenges.csv) | one community challenge | 6 |
 
 ### Accounts
 
 | File | One row = |
 |---|---|
-| [`users.csv`](users.csv) | one person who can log in |
+| [`users.csv`](../../data/users.csv) | one person who can log in |
 
 ---
 
@@ -143,6 +143,7 @@ sections live in their own table and point back with `programme_id`.
 
 | Column | Meaning |
 |---|---|
+| `image_m` / `image_f` | Optional men/women photo variants shown to matching members; falls back to `image`. Same folder, `_m`/`_f` suffix — see [`../docs/guides/images-guide.md`](../guides/images-guide.md) |
 | `level` | `Beginner` `Intermediate` `Advanced` `All levels` |
 | `place` | `Home` `Gym` `Outdoor` |
 | `days` | Sessions per week |
@@ -224,6 +225,14 @@ osh has 20% more calories than homemade because of the oil.
 **Step 4.** Add the picture. Put a `.jpg` at `assets/images/recipes/r27.jpg` —
 the exact path you typed in the `image` column. Landscape photos around
 800×600 look best. If you skip this the card still works; it falls back to the emoji.
+The full picture guide (folders, naming, uploads from the Studio) is in
+[`../docs/guides/images-guide.md`](../guides/images-guide.md).
+
+> **Prefer clicking to typing?** The Instructor and Admin portals have a
+> **✨ Studio** tab with forms for recipes, foods, programmes and exercises —
+> including photo upload. Edits apply instantly in that browser, and the
+> Studio's **Download CSV** button produces this file's format so you can
+> commit the change permanently.
 
 **Step 5.** Refresh the browser. Your recipe is on the Recipes page.
 
@@ -254,7 +263,7 @@ It prints a long hex string. Paste that into `password_hash`, put `u_sardor` in
 > hash is plain SHA-256 rather than bcrypt or argon2, anyone who can read this
 > repository can read `users.csv`, and the check happens in the browser.
 > Before real members use this, move accounts to the backend with a proper
-> password hash and real sessions. See [`../docs/16-safety-privacy.md`](../docs/16-safety-privacy.md).
+> password hash and real sessions. See [`../docs/spec/16-safety-privacy.md`](../spec/16-safety-privacy.md).
 >
 > Never put a real person's real password in this file.
 
@@ -287,7 +296,7 @@ the page, and the change is live. Remove it again with
 **Option B — read and write, through the Python backend.** Needed if you want the
 app to *save* member data (weights, food logs, workouts) back into the Sheet. That
 needs a Google service account so the server is allowed to write. Full instructions
-in [`../backend/README.md`](../backend/README.md).
+in [`../docs/spec/20-backend-and-hosting.md`](../spec/20-backend-and-hosting.md).
 
 ---
 

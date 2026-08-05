@@ -20,7 +20,7 @@
  * then falls back to its emoji, which looks deliberate. A wrong photograph does
  * not.
  *
- * Attribution is written to assets/images/CREDITS.md — CC-BY requires it.
+ * Attribution is written to docs/guides/image-credits.md — CC-BY requires it.
  * ======================================================================== */
 
 const fs = require('fs');
@@ -92,19 +92,24 @@ const JOBS = {
              must: ['bench press', 'weight bench'],
              not: ['park', 'street', 'bus stop', 'sitting', 'garden'] },
     dl_rom: { q: ['romanian deadlift', 'deadlift'], must: ['deadlift'] },
-    lunge: { q: ['lunge exercise', 'walking lunges'], must: ['lunge'] },
-    plank: { q: ['plank exercise', 'plank position fitness'], must: ['plank'] },
+    lunge: { q: ['lunge exercise', 'walking lunges', 'split squat exercise', 'lunge workout fitness'],
+             must: ['lunge', 'split squat'], not: ['money', 'newspaper'] },
+    plank: { q: ['plank exercise', 'plank position fitness', 'forearm plank workout', 'plank pose yoga'],
+             must: ['plank'], not: ['wood', 'timber', 'board walk'] },
     press_sh: { q: ['shoulder press dumbbell', 'overhead press'], must: ['shoulder', 'press'] },
-    hipthrust: { q: ['hip thrust', 'glute bridge exercise'], must: ['hip thrust', 'glute', 'bridge'] },
+    hipthrust: { q: ['hip thrust', 'glute bridge exercise', 'barbell hip thrust gym', 'bridge pose yoga'],
+                 must: ['hip thrust', 'glute', 'bridge pose'], not: ['river', 'suspension bridge', 'london'] },
     row_db: { q: ['dumbbell row exercise', 'bent over row', 'dumbbell back exercise', 'dumbbell workout'],
               must: ['dumbbell'], not: ['rack only', 'shop'] },
     walk: { q: ['brisk walking', 'people walking park'], must: ['walk'] },
-    jj: { q: ['jumping jacks', 'star jump exercise'], must: ['jump'] },
+    jj: { q: ['jumping jacks exercise', 'star jump exercise', 'jumping jacks fitness class'], must: ['jumping jack', 'star jump'], not: ['playground', 'slide', 'child', 'kid', 'boy', 'girl'] },
     // never bare "mountain" — that is a landscape, not an exercise
-    mtn: { q: ['mountain climbers exercise', 'burpee exercise', 'core workout floor'],
-           must: ['mountain climber', 'burpee', 'core exercise', 'core workout', 'floor exercise'],
+    mtn: { q: ['mountain climbers exercise', 'burpee exercise', 'core workout floor', 'high plank fitness class', 'bootcamp workout exercise'],
+           must: ['mountain climber', 'burpee', 'core exercise', 'core workout', 'floor exercise', 'high plank', 'bootcamp', 'boot camp'],
            not: ['range', 'peak', 'summit', 'landscape', 'hiking'] },
   },
+  /* placeholder — filled in below: every exercise also gets _2 and _3 photos
+   * so a task can show a 3-photo demonstration sequence (docs/22). */
   programmes: {
     w1: { q: ['bodyweight training', 'home workout beginner'], must: GYM },
     w2: { q: ['hiit workout', 'interval training class'], must: GYM.concat('hiit') },
@@ -138,6 +143,15 @@ const JOBS = {
     today: { q: ['morning stretching exercise', 'warm up exercise'], must: GYM.concat('stretch') },
   },
 };
+
+/* Every exercise is a task the member performs, and a task shows a 3-photo
+ * demonstration sequence: <id>.jpg, <id>_2.jpg, <id>_3.jpg. The no-repeat rule
+ * guarantees the three photos are different pictures of the same movement. */
+for (const [id, spec] of Object.entries({ ...JOBS.exercises })) {
+  if (/_\d$/.test(id)) continue;
+  JOBS.exercises[id + '_2'] = spec;
+  JOBS.exercises[id + '_3'] = spec;
+}
 
 /* ---------------- Openverse ---------------- */
 async function search(query, attempt = 0) {
@@ -221,7 +235,7 @@ async function download(dest, c) {
 }
 
 /* Which picture each card ended up with, so a partial re-run (--only) can still
- * write a complete CREDITS.md. */
+ * write a complete docs/guides/image-credits.md. */
 const PICKS = path.join(__dirname, '.image-picks.json');
 const picks = fs.existsSync(PICKS) ? JSON.parse(fs.readFileSync(PICKS, 'utf8')) : {};
 
@@ -313,7 +327,7 @@ const ONLY = onlyArg ? onlyArg.slice(7).split(',').map(s => s.trim()).filter(Boo
     const title = String(c.title).replace(/[|\n]/g, ' ').slice(0, 60);
     lines.push(`| \`${c.group}/${c.id}.jpg\` | [${title}](${c.landing}) | ${who} | ${lic} |`);
   }
-  fs.writeFileSync(path.join(IMG, 'CREDITS.md'), lines.join('\n') + '\n', 'utf8');
+  fs.writeFileSync(path.join(ROOT, 'docs/guides/image-credits.md'), lines.join('\n') + '\n', 'utf8');
 
   console.log(`\n${ok} images, ${missing.length} left to the emoji fallback`);
   if (missing.length) console.log('  ' + missing.join(', '));

@@ -21,6 +21,7 @@ const Admin = (() => {
       <div class="seg" id="adTabs" style="margin-bottom:18px">
         <button data-t="overview" class="${tab === 'overview' ? 'on' : ''}">Overview</button>
         <button data-t="users" class="${tab === 'users' ? 'on' : ''}">Users</button>
+        <button data-t="studio" class="${tab === 'studio' ? 'on' : ''}">✨ Studio</button>
         <button data-t="retention" class="${tab === 'retention' ? 'on' : ''}">Retention & churn</button>
         <button data-t="outcomes" class="${tab === 'outcomes' ? 'on' : ''}">Programme outcomes</button>
         <button data-t="coaches" class="${tab === 'coaches' ? 'on' : ''}">Instructors</button>
@@ -29,9 +30,12 @@ const Admin = (() => {
       </div>
       <div id="adBody">${
         tab === 'overview' ? overview(m) : tab === 'users' ? users() : tab === 'retention' ? retention(m) :
+        tab === 'studio' ? Manage.html('admin') :
         tab === 'outcomes' ? outcomes(m) : tab === 'coaches' ? coaches() : tab === 'moderation' ? moderation() : audit()}</div>`;
 
     UI.click(el, '#adTabs button', (b) => { tab = b.dataset.t; render(); });
+    UI.click(el, '#adToTeam', () => { Manage.go('team'); tab = 'studio'; render(); });
+    Manage.wire(el, 'admin');
     el.querySelector('#adPerm').addEventListener('click', togglePermission);
     UI.click(el, '[data-user]', (b) => openUser(b.dataset.user));
     UI.click(el, '[data-uf]', (b) => { userFilter = b.dataset.uf; render(); });
@@ -214,6 +218,10 @@ const Admin = (() => {
   function coaches() {
     const rows = PortalData.coachScores();
     return `
+      <div class="between mg-bar">
+        <span class="small">Performance scorecard (demo data). Real accounts are managed in the Studio.</span>
+        <button class="btn btn-sm btn-primary" id="adToTeam">👥 Add / edit instructors →</button>
+      </div>
       <div class="note danger"><b>Coaches are never ranked by kilograms lost.</b> That metric rewards aggressive deficits,
       discourages honest food logging, and pushes clients who should be resting. Weight change is context, never the ranking.</div>
       <div class="tw mt2"><table class="t">

@@ -84,7 +84,7 @@ const Discover = (() => {
         </div>`).join('') : UI.empty('🔍', 'Nothing matches those filters', 'Try clearing a filter or changing district.')}
       </div>
       <div class="note mt2"><b>Why there is no "Book now" yet.</b> The pilot measures demand first: profile views → trial requests → gyms that respond.
-      Online booking, QR check-in and commission come once partners are paying — see docs/05-discover-marketplace.md.</div>`;
+      Online booking, QR check-in and commission come once partners are paying — see docs/spec/05-discover-marketplace.md.</div>`;
   }
 
   function people(role) {
@@ -97,7 +97,7 @@ const Discover = (() => {
         <p class="desc">${UI.esc(c.speciality)} · ${c.langs.join(', ')}</p>
         <span class="more">${VenueDB.money(c.price)}/month →</span>
       </div>`).join('')}</div>
-      ${role === 'nutritionist' ? '<div class="note mt2"><b>Separate role, separate permissions.</b> A trainer can watch adherence. Restriction plans, lab review and medical conditions require the nutritionist role — see docs/08-coaching-portals.md.</div>' : ''}`;
+      ${role === 'nutritionist' ? '<div class="note mt2"><b>Separate role, separate permissions.</b> A trainer can watch adherence. Restriction plans, lab review and medical conditions require the nutritionist role — see docs/spec/08-coaching-portals.md.</div>' : ''}`;
   }
 
   function classes() {

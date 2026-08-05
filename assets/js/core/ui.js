@@ -125,32 +125,44 @@ const UI = (() => {
 
   /* ---------- cohort heat cell colour ---------- */
   const heatColor = (v) => v == null ? 'rgba(255,255,255,.04)'
-    : `rgba(198,242,78,${(0.12 + (v / 100) * 0.75).toFixed(2)})`;
+    : `rgba(64,232,255,${(0.12 + (v / 100) * 0.75).toFixed(2)})`;
 
   /* ---------- photography ----------------------------------------------------
    * A recipe or an exercise is a visual thing, so cards lead with a photograph.
    * The emoji stays on top of it as a badge and takes over completely when the
    * file is missing — a row with no picture still looks deliberate rather than
-   * broken. Photos live in assets/images/ (see CREDITS.md); the path comes from
+   * broken. Photos live in assets/images/ (see docs/guides/image-credits.md); the path comes from
    * the `image` column of the CSV.
    * ------------------------------------------------------------------------ */
   const IMG_FAIL = "this.closest('.card-media,.modal-hero').classList.add('no-img')";
 
+  /** The photo to show THIS viewer: the men/women variant when the signed-in
+   *  member's profile matches and the item has one, else the default image.
+   *  Anyone unspecified (or staff in a portal) sees the default. */
+  function pickImg(item) {
+    if (!item) return '';
+    const sex = (typeof Store !== 'undefined' && Store.data.profile && Store.data.profile.sex) || '';
+    if (sex === 'male' && item.image_m) return item.image_m;
+    if (sex === 'female' && item.image_f) return item.image_f;
+    return item.image || '';
+  }
+
   function media(item, { tag = '', tagClass = '' } = {}) {
     const emoji = item.emoji || '🏋️';
     const label = tag ? `<span class="card-tag ${tagClass}">${esc(tag)}</span>` : '';
+    const src = pickImg(item);
     // The emoji is always in the markup but CSS only reveals it in the .no-img
     // state, so a photo that fails to load still leaves a deliberate-looking card.
-    if (!item.image) return `<div class="card-media no-img"><span class="card-emoji">${emoji}</span>${label}</div>`;
+    if (!src) return `<div class="card-media no-img"><span class="card-emoji">${emoji}</span>${label}</div>`;
     return `<div class="card-media">
-      <img src="${esc(item.image)}" alt="${esc(item.name || item.title || '')}" loading="lazy" onerror="${IMG_FAIL}" />
+      <img src="${esc(src)}" alt="${esc(item.name || item.title || '')}" loading="lazy" onerror="${IMG_FAIL}" />
       <span class="card-emoji">${emoji}</span>${label}
     </div>`;
   }
 
   /** Wide image across the top of a modal. Nothing at all when there is no photo. */
-  const hero = (item) => item && item.image
-    ? `<div class="modal-hero"><img src="${esc(item.image)}" alt="${esc(item.name || '')}" onerror="${IMG_FAIL}" /></div>`
+  const hero = (item) => item && pickImg(item)
+    ? `<div class="modal-hero"><img src="${esc(pickImg(item))}" alt="${esc(item.name || '')}" onerror="${IMG_FAIL}" /></div>`
     : '';
 
   /** Banner at the head of a page. */
@@ -182,5 +194,5 @@ const UI = (() => {
   }
 
   return { esc, n0, n1, clamp, pct, tile, barrow, ring, chart, spark, vbars, bodySVG, heatColor,
-           media, hero, banner, badge, empty, toggle, click };
+           pickImg, media, hero, banner, badge, empty, toggle, click };
 })();

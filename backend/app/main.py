@@ -7,7 +7,7 @@ Run it:
 
 It works with no configuration at all (in-memory store, offline coach). Add a Google
 Sheet and an Anthropic key to turn on persistence and the real AI coach — see
-backend/README.md.
+docs/guides/backend-guide.md.
 """
 
 from __future__ import annotations
@@ -15,7 +15,7 @@ from __future__ import annotations
 import logging
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
@@ -45,7 +45,7 @@ app = FastAPI(
     lifespan=lifespan,
     description=(
         "Backend for the FitMove platform prototype. Data lives in Google Sheets "
-        "(or memory when unconfigured). See docs/20-backend-and-hosting.md."
+        "(or memory when unconfigured). See docs/spec/20-backend-and-hosting.md."
     ),
 )
 
@@ -56,6 +56,17 @@ app.add_middleware(
     allow_methods=["GET", "POST", "PUT", "DELETE", "OPTIONS"],
     allow_headers=["*"],
 )
+
+@app.middleware("http")
+async def no_stale_assets(request: Request, call_next):
+    """Browsers heuristically cache files served without Cache-Control, so edited
+    JS/CSS kept running stale for days. no-cache = revalidate every load (304s
+    keep it cheap); the API stays untouched."""
+    response = await call_next(request)
+    if not request.url.path.startswith("/api/"):
+        response.headers.setdefault("Cache-Control", "no-cache")
+    return response
+
 
 app.include_router(chat.router)
 app.include_router(content.router)

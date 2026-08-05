@@ -1,6 +1,6 @@
 /* ===== FitMove — Progress & body (member module 4) ============================
  * Weight trend · measurements · progress photos · body view.
- * Hard rules from docs/02-transformation-body.md:
+ * Hard rules from docs/spec/02-transformation-body.md:
  *  - never present a body-fat estimate as medical truth
  *  - always show the measurement source and a confidence level
  *  - photos private by default; coach access and public sharing are separate consents
@@ -202,7 +202,7 @@ const Progress = (() => {
             </div>
           </div>
           <div class="grid g2 mt" style="align-items:center">
-            <div class="bodywrap">
+            <div class="bodywrap holo">
               <div class="tiny" style="margin-bottom:6px">${D.short(A.date)} → ${D.short(B.date)}</div>
               ${UI.bodySVG({ waist: B.waist || 95, chest: B.chest || 100, hip: B.hip || 100, view, ghost: A !== B ? { waist: A.waist || 95, chest: A.chest || 100, hip: A.hip || 100 } : null, h: 320 })}
               <div class="inline mt" style="gap:14px">
@@ -228,6 +228,7 @@ const Progress = (() => {
         </div>
 
         <div class="stack">
+          ${sizeEffects(A, B)}
           <div class="c">
             <h4>What changed</h4>
             <p class="small">${whatChanged()}</p>
@@ -249,9 +250,50 @@ const Progress = (() => {
           <div class="note">
             <b>3D scanning is a later phase.</b> This silhouette is generated from your tape measurements so the whole
             progress workflow works today. The scan module is isolated behind an interface so the capture technology can be
-            swapped without touching the rest of the app — see docs/02-transformation-body.md.
+            swapped without touching the rest of the app — see docs/spec/02-transformation-body.md.
           </div>
         </div>
+      </div>`;
+  }
+
+  /* ---------- size effects — what the tape change means in real life ---------- */
+  function sizeEffects(A, B) {
+    if (!A || !B || A === B) return '';
+    const rows = [];
+    const d = (k) => (A[k] && B[k]) ? +(B[k] - A[k]).toFixed(1) : null;
+
+    const waist = d('waist');
+    if (waist != null && waist !== 0) {
+      const notches = Math.abs(waist) / 3.5;
+      rows.push(['📏', 'Waist', waist, `${notches >= 0.8 ? '≈ ' + Math.max(1, Math.round(notches)) + ' belt notch' + (Math.round(notches) > 1 ? 'es' : '') : 'under one belt notch'} ${waist < 0 ? 'in' : 'out'}`]);
+      if (Math.abs(waist) >= 5) rows.push(['👖', 'Clothing', waist, `≈ ${Math.round(Math.abs(waist) / 5.5) || 1} trouser size${Math.abs(waist) >= 11 ? 's' : ''} ${waist < 0 ? 'down' : 'up'}`]);
+    }
+    const chest = d('chest');
+    if (chest != null && Math.abs(chest) >= 3) rows.push(['👕', 'Chest', chest, `shirts fit ${chest < 0 ? 'looser' : 'tighter'} — ≈ ${Math.round(Math.abs(chest) / 6) || 1} size ${chest < 0 ? 'down' : 'up'}`]);
+    const hip = d('hip');
+    if (hip != null && hip !== 0) rows.push(['🩳', 'Hip', hip, `${Math.abs(hip)} cm ${hip < 0 ? 'trimmer' : 'wider'}`]);
+    const arm = d('arm');
+    if (arm != null && arm !== 0) rows.push(['💪', 'Arm', arm, arm > 0 ? 'sleeves are filling out' : `${Math.abs(arm)} cm slimmer`]);
+
+    const dw = +(Calc.trendWeight() - Store.data.profile.startWeight).toFixed(1);
+    if (Math.abs(dw) >= 1) {
+      const litres = Math.abs(dw) * 1.1;
+      rows.push(['⚖️', 'Weight', dw, `≈ ${Math.round(litres * 2)} half-litre bottles of volume ${dw < 0 ? 'gone' : 'gained'}`]);
+    }
+    if (!rows.length) return '';
+
+    return `
+      <div class="c holo-card">
+        <h4>Size effects</h4>
+        <div class="fx-rows">
+          ${rows.map(([ic, label, delta, note]) => `
+            <div class="fx-row">
+              <span class="ic">${ic}</span>
+              <div class="tx"><b>${label} ${delta > 0 ? '+' : ''}${UI.n1(delta)} ${label === 'Weight' ? 'kg' : 'cm'}</b><span>${note}</span></div>
+              <span class="fx-dir ${delta < 0 ? 'down' : 'up'}">${delta < 0 ? '▼' : '▲'}</span>
+            </div>`).join('')}
+        </div>
+        <p class="tiny mt">Real-world equivalents are approximations from your tape measurements — the direction is the signal.</p>
       </div>`;
   }
 

@@ -3,7 +3,7 @@
 Both are aggregate/derived views. Note what is *not* here: no endpoint returns a
 member's photo sessions, and the coach endpoint filters by `coach_id` rather than
 returning everyone. A real deployment adds per-user auth and an audit row on every
-privileged read — see docs/10-admin-operations.md and docs/15-data-model-permissions.md.
+privileged read — see docs/spec/10-admin-operations.md and docs/spec/15-data-model-permissions.md.
 """
 
 from __future__ import annotations
