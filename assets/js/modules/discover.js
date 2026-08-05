@@ -68,8 +68,11 @@ const Discover = (() => {
     if (ymapsLoading) return ymapsLoading;
     ymapsLoading = new Promise((res) => {
       const key = (window.FITMOVE_CONFIG || {}).ymapsKey || '';
+      // Yandex has no uz locale; Russian labels are the local convention, and
+      // place names inside Uzbekistan render bilingually on the tiles anyway.
+      const lang = (window.I18n && I18n.lang === 'en') ? 'en_US' : 'ru_RU';
       const s = document.createElement('script');
-      s.src = 'https://api-maps.yandex.ru/2.1/?lang=ru_RU' + (key ? '&apikey=' + encodeURIComponent(key) : '');
+      s.src = `https://api-maps.yandex.ru/2.1/?lang=${lang}` + (key ? '&apikey=' + encodeURIComponent(key) : '');
       const bail = setTimeout(() => res(false), 8000);
       s.onload = () => ymaps.ready(() => { clearTimeout(bail); res(true); });
       s.onerror = () => { clearTimeout(bail); res(false); };
