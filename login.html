@@ -4,14 +4,16 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="description" content="Sign in to FitMove — your daily plan, food and training log, progress and coach." />
-<meta name="theme-color" content="#08090b" />
+<meta name="theme-color" content="#04070f" />
 <title>Sign in — FitMove</title>
+<script>/* apply the saved theme before first paint — no dark flash for light-mode users */
+(function () { try { if (localStorage.getItem('fitmove_theme') === 'light') document.documentElement.setAttribute('data-theme', 'light'); } catch (e) {} })();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%AA%3C/text%3E%3C/svg%3E" />
-<link rel="stylesheet" href="assets/css/styles.css" />
-<link rel="stylesheet" href="assets/css/auth.css" />
+<link rel="stylesheet" href="assets/css/styles.css?v=4" />
+<link rel="stylesheet" href="assets/css/auth.css?v=4" />
 </head>
 <body>
 
@@ -43,6 +45,7 @@
 
   <!-- ===== right: the form ===== -->
   <main class="auth-main">
+    <div id="langPick" class="auth-lang"></div>
     <div class="auth-card">
       <h2>Welcome back</h2>
       <p class="sub">Sign in to continue your plan.</p>
@@ -96,8 +99,13 @@
 
 </div>
 
-<script src="assets/js/core/db.js"></script>
-<script src="assets/js/core/auth.js"></script>
+<script src="assets/js/core/theme.js?v=4"></script>
+<script src="assets/js/i18n/uz.js?v=4"></script>
+<script src="assets/js/i18n/ru.js?v=4"></script>
+<script src="assets/js/core/i18n.js?v=4"></script>
+
+<script src="assets/js/core/db.js?v=4"></script>
+<script src="assets/js/core/auth.js?v=4"></script>
 <script>
 /* ===== sign-in page behaviour ===== */
 (() => {
