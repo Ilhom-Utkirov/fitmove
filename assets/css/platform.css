@@ -350,27 +350,59 @@ select.inp { padding-right: 34px; }
 }
 @keyframes holoscan { 0% { top: -34%; } 60%, 100% { top: 105%; } }
 
-/* ---------- map placeholder ---------- */
+/* ---------- live venue map (Leaflet + OpenStreetMap) ---------- */
 .mapbox {
-  position: relative; height: 260px; border-radius: 14px; overflow: hidden; border: 1px solid var(--line);
-  background:
-    radial-gradient(500px 300px at 30% 40%, rgba(52,227,155,.09), transparent 60%),
-    radial-gradient(400px 300px at 75% 65%, rgba(110,168,255,.09), transparent 60%),
-    var(--bg-2);
+  position: relative; height: 400px; border-radius: 14px; overflow: hidden; border: 1px solid var(--line);
+  background: var(--bg-2);   /* shows while tiles load or offline */
+  isolation: isolate; z-index: 1;   /* cage Leaflet's pane z-indexes below modals */
 }
-.mapbox::before {
-  content: ""; position: absolute; inset: 0; opacity: .55;
-  background-image: linear-gradient(rgba(var(--ink),.05) 1px, transparent 1px),
-                    linear-gradient(90deg, rgba(var(--ink),.05) 1px, transparent 1px);
-  background-size: 42px 42px;
-}
-.pin {
-  position: absolute; transform: translate(-50%, -100%); cursor: pointer; text-align: center;
-  font-size: 11px; color: var(--text); font-weight: 600;
-}
-.pin i { font-style: normal; display: block; font-size: 20px; filter: drop-shadow(0 3px 6px rgba(0,0,0,.6)); }
-.pin:hover { color: var(--accent); }
 .map-note { position: absolute; right: 10px; bottom: 8px; font-size: 11px; color: var(--faint); }
+/* the dark theme inverts the map tiles into a night map (OSM and Yandex alike) */
+:root:not([data-theme="light"]) .mapbox .leaflet-tile,
+:root:not([data-theme="light"]) .mapbox.ymap [class*="ground-pane"] {
+  filter: invert(1) hue-rotate(200deg) saturate(.4) brightness(.7) contrast(.9);
+}
+/* Yandex renders the pin layout at the anchor's top-left — recentre it */
+.mapbox.ymap .geo-pin { margin: -17px 0 0 -17px; }
+/* Yandex balloons follow the app theme */
+.mapbox.ymap [class*="balloon__layout"],
+.mapbox.ymap [class*="balloon__content"] { background: var(--panel-solid); color: var(--text); }
+.mapbox.ymap [class*="balloon__tail"]::after { background: var(--panel-solid); }
+.mapbox.ymap [class*="balloon__content"] b { font-size: 14px; letter-spacing: -.01em; }
+.mapbox.ymap [class*="balloon__close-button"] { filter: grayscale(1); opacity: .7; }
+/* emoji pins — glassy chips that catch the accent on hover */
+.geo-pin-wrap { background: none; border: 0; }
+.geo-pin {
+  display: grid; place-items: center; width: 34px; height: 34px; font-size: 17px;
+  background: var(--panel-solid); border: 1.5px solid var(--line-strong); border-radius: 50% 50% 50% 4px;
+  box-shadow: 0 3px 10px rgba(0,0,0,.35), 0 0 0 3px rgba(64,232,255,.08);
+  transition: transform .15s, border-color .15s, box-shadow .15s;
+}
+.geo-pin.vf { border-color: rgba(64,232,255,.55); }
+.leaflet-marker-icon:hover .geo-pin {
+  transform: scale(1.12); border-color: var(--accent); box-shadow: 0 4px 14px rgba(0,0,0,.4), 0 0 14px rgba(64,232,255,.35);
+}
+/* popups follow the app theme */
+.mapbox .leaflet-popup-content-wrapper {
+  background: var(--panel-solid); color: var(--text); border-radius: 13px;
+  border: 1px solid var(--line-strong); box-shadow: var(--shadow);
+}
+.mapbox .leaflet-popup-tip { background: var(--panel-solid); border: 1px solid var(--line-strong); }
+.mapbox .leaflet-popup-content { margin: 13px 15px; font: 13px/1.45 var(--font); }
+.mapbox .leaflet-popup-content b { font-size: 14px; letter-spacing: -.01em; }
+.mapbox .gp-sub { display: block; color: var(--muted); font-size: 12px; margin-top: 3px; }
+.mapbox .gp-open { margin-top: 9px; }
+.mapbox .leaflet-popup-close-button { color: var(--faint); }
+.mapbox .leaflet-container a.leaflet-popup-close-button:hover { color: var(--text); }
+.mapbox .leaflet-bar a {
+  background: var(--panel-solid); color: var(--text); border-bottom: 1px solid var(--line);
+}
+.mapbox .leaflet-bar a:hover { background: rgba(var(--ink),.08); }
+.mapbox .leaflet-control-attribution {
+  background: rgba(var(--ink),.06); color: var(--faint); font-size: 10px;
+  backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+}
+.mapbox .leaflet-control-attribution a { color: var(--muted); }
 
 /* ---------- feed ---------- */
 .post { border: 1px solid var(--line); border-radius: 15px; background: var(--panel); padding: 18px; }
@@ -815,6 +847,8 @@ select.inp { padding-right: 34px; }
 .bm-fig:not(.no-photo) .bm-head { display: none; }
 
 /* ===== light theme — platform fixes ===== */
+/* page banners keep their dark photo scrim, so their text stays light */
+[data-theme="light"] .page-banner { --text: #f2f8ff; --muted: #c8cfd8; --faint: #9fb0c3; color: #f2f8ff; }
 [data-theme="light"] .tabbar { background: rgba(255,255,255,.92); }
 [data-theme="light"] .pt-progress { background: rgba(255,255,255,.92); border-color: rgba(11,146,178,.35); box-shadow: 0 0 24px -10px rgba(11,146,178,.3); }
 [data-theme="light"] .didit.on { background: linear-gradient(120deg, #8df4ff, #2cc9ea 60%); color: #01141c; }

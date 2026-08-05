@@ -123,6 +123,8 @@ const Db = (() => {
       activities: list(r.activities), facilities: list(r.facilities), hours: r.hours || '',
       open24: String(r.hours || '').includes('24'),
       equipment: list(r.equipment), trainers: list(r.trainers), cancel: r.cancel || '',
+      address: r.address || '', phone: r.phone || '', site: r.site || '',
+      lat: r.lat ? Number(r.lat) : null, lng: r.long ? Number(r.long) : null,
     }),
     tracks: (r) => ({ id: r.id, title: r.title, emoji: text(r.emoji, '📚'), desc: r.desc }),
     lessons: (r) => ({

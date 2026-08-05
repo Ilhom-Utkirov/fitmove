@@ -6,6 +6,7 @@
 
 const VENUES = [
   { id: 'g1', name: 'Olympus Fitness', emoji: '🏋️', district: 'Yunusobod', rating: 4.7, reviews: 214, priceFrom: 390000,
+    lat: 41.338900, lng: 69.287400, address: "Amir Temur shoh ko'chasi 107", phone: '', site: '',
     x: 34, y: 28, verified: true, sponsored: false, trial: 'Free 1-day pass',
     activities: ['Gym', 'Cross-training', 'Sauna'], audience: ['Mixed'],
     facilities: ['Parking', 'Shower', 'Locker', 'Sauna'], hours: '06:00 – 24:00', open24: false,
@@ -16,6 +17,7 @@ const VENUES = [
     busy: [2, 3, 5, 6, 4, 7, 9, 8, 5, 3], cancel: 'Free cancellation up to 4 h before a booked class.' },
 
   { id: 'g2', name: 'Aura Studio (women only)', emoji: '🧘', district: 'Mirzo Ulug\'bek', rating: 4.9, reviews: 168, priceFrom: 340000,
+    lat: 41.326500, lng: 69.328200, address: "Buyuk Ipak Yo'li 187", phone: '', site: '',
     x: 62, y: 44, verified: true, sponsored: true, trial: 'First class free',
     activities: ['Yoga', 'Pilates', 'Dance', 'Gym'], audience: ['Women-only'],
     facilities: ['Shower', 'Locker', 'Child-friendly'], hours: '08:00 – 22:00', open24: false,
@@ -26,6 +28,7 @@ const VENUES = [
     busy: [1, 4, 6, 5, 3, 4, 8, 9, 6, 2], cancel: 'Cancel up to 12 h before for a full credit.' },
 
   { id: 'g3', name: 'Iron House 24/7', emoji: '💪', district: 'Chilonzor', rating: 4.4, reviews: 302, priceFrom: 290000,
+    lat: 41.284600, lng: 69.203300, address: "Bunyodkor shoh ko'chasi 12", phone: '', site: '',
     x: 20, y: 66, verified: true, sponsored: false, trial: '3-day trial — 30 000 so\'m',
     activities: ['Gym', 'Boxing', 'MMA'], audience: ['Mixed', 'Men-only hours'],
     facilities: ['Parking', 'Shower', 'Locker'], hours: 'Open 24 hours', open24: true,
@@ -36,6 +39,7 @@ const VENUES = [
     busy: [3, 2, 4, 5, 6, 7, 9, 9, 7, 5], cancel: 'No booking required for open gym.' },
 
   { id: 'g4', name: 'AquaLife Pool & Fitness', emoji: '🏊', district: 'Shayxontohur', rating: 4.6, reviews: 121, priceFrom: 520000,
+    lat: 41.323500, lng: 69.220100, address: "Shayxontohur ko'chasi 5", phone: '', site: '',
     x: 46, y: 72, verified: true, sponsored: false, trial: 'Trial swim 50 000 so\'m',
     activities: ['Swimming', 'Gym', 'Aqua aerobics'], audience: ['Mixed', 'Women-only sessions'],
     facilities: ['Parking', 'Shower', 'Locker', 'Sauna', 'Child-friendly', 'Accessibility'], hours: '07:00 – 23:00', open24: false,
@@ -46,6 +50,7 @@ const VENUES = [
     busy: [2, 3, 4, 4, 5, 6, 8, 7, 5, 3], cancel: 'Cancel a lesson up to 24 h before.' },
 
   { id: 'g5', name: 'Yashnobod Sport Complex', emoji: '⚽', district: 'Yashnobod', rating: 4.2, reviews: 87, priceFrom: 180000,
+    lat: 41.295600, lng: 69.334900, address: "Parkent ko'chasi 33", phone: '', site: '',
     x: 76, y: 24, verified: false, sponsored: false, trial: 'Free tour',
     activities: ['Football', 'Gym', 'Cross-training'], audience: ['Mixed', 'Child-friendly'],
     facilities: ['Parking', 'Shower', 'Locker'], hours: '08:00 – 22:00', open24: false,
@@ -56,6 +61,7 @@ const VENUES = [
     busy: [1, 1, 2, 3, 4, 6, 9, 8, 6, 4], cancel: 'Pitch bookings cancel free 24 h before.' },
 
   { id: 'g6', name: 'Chimgan Trail Club', emoji: '⛰️', district: 'Outdoor', rating: 4.8, reviews: 64, priceFrom: 0,
+    lat: 41.530400, lng: 70.012500, address: "Chimgan village meeting point", phone: '', site: '',
     x: 88, y: 58, verified: true, sponsored: false, trial: 'First group hike free',
     activities: ['Hiking', 'Cross-training'], audience: ['Mixed', 'Family'],
     facilities: ['Meeting point', 'Guide'], hours: 'Weekends', open24: false,
@@ -64,6 +70,128 @@ const VENUES = [
     timetable: [{ t: 'Sat 07:00', c: 'Beldersay beginner hike' }, { t: 'Sun 06:30', c: 'Chimgan summit' }],
     packages: [{ n: 'Group hike', p: 120000 }, { n: 'Season pass', p: 900000 }],
     busy: [0, 0, 0, 0, 1, 2, 3, 6, 9, 7], cancel: 'Weather cancellations refunded in full.' },
+
+  /* ---- real Tashkent gyms — factual data sourced from top.uz (names, addresses,
+   * coordinates, hours, phones). Ratings/prices unknown, so left empty. ---- */
+  { id: 'g7', name: "Buka Gym", emoji: '🥊', district: "Yakkasaroy",
+    lat: 41.271331, lng: 69.261947, address: "Abdulla Kaxxara 9-proezd, 1a (Aeroport Korzinka)", phone: "+998(99)858-00-17", site: "bukagym.com",
+    rating: 0, reviews: 0, priceFrom: 0, verified: false, sponsored: false, trial: '',
+    activities: ["Gym","Boxing","Cross-training"], audience: ["Mixed"], facilities: [],
+    hours: "", open24: false, equipment: [], trainers: [], timetable: [], packages: [], cancel: '' },
+
+  { id: 'g8', name: "Nika Sport Chilonzor (women only)", emoji: '🧘', district: "Chilonzor",
+    lat: 41.277149, lng: 69.205553, address: "BUNYODKOR, 52 (st.m. \"CHILANZAR\", torgovo-razvlekatelniy kompleks \"INTEGRO\")", phone: "+998(71)276-60-72", site: "nikasport.uz",
+    rating: 0, reviews: 0, priceFrom: 0, verified: false, sponsored: false, trial: '',
+    activities: ["Gym","Fitness"], audience: ["Women-only"], facilities: [],
+    hours: "10:00 – 21:00", open24: false, equipment: [], trainers: [], timetable: [], packages: [], cancel: '' },
+
+  { id: 'g9', name: "Oazis Asaka Sport Centre", emoji: '🏋️', district: "Yashnobod",
+    lat: 41.286918, lng: 69.308896, address: "Fargona yuli, 23 (xokimiyat Yashnobodskogo rayona)", phone: "+998(71)291-30-00", site: "oazis-asaka.orexca.com",
+    rating: 0, reviews: 0, priceFrom: 0, verified: false, sponsored: false, trial: '',
+    activities: ["Gym","Fitness"], audience: ["Mixed"], facilities: [],
+    hours: "07:00 – 23:00", open24: false, equipment: [], trainers: [], timetable: [], packages: [], cancel: '' },
+
+  { id: 'g10', name: "Radisson Blu Fitness Club", emoji: '💪', district: "Yunusobod",
+    lat: 41.334433, lng: 69.285046, address: "AMIRA TEMURA, 88 (\"NBU\" sentr. oper. otdelenie (pr-t A. Temura), \"TShTT\" sentralniy uzel svyazi (TSHTT), zdanie gostini)", phone: "+998(78)120-49-00", site: "radissonblu.com",
+    rating: 0, reviews: 0, priceFrom: 0, verified: false, sponsored: false, trial: '',
+    activities: ["Gym","Swimming","Sauna"], audience: ["Mixed"], facilities: [],
+    hours: "Open 24 hours", open24: true, equipment: [], trainers: [], timetable: [], packages: [], cancel: '' },
+
+  { id: 'g11', name: "Sport Life", emoji: '🏋️', district: "Yakkasaroy",
+    lat: 41.270838, lng: 69.261725, address: "pr. 1-y ABDULLI KAXXARA, 77 (most na aeroport, respublikanskaya tovarno-sirevaya birja)", phone: "+998(71)215-55-52", site: "sport-life.uz",
+    rating: 0, reviews: 0, priceFrom: 0, verified: false, sponsored: false, trial: '',
+    activities: ["Gym","Fitness"], audience: ["Mixed"], facilities: [],
+    hours: "09:00 – 22:00", open24: false, equipment: [], trainers: [], timetable: [], packages: [], cancel: '' },
+
+  { id: 'g12', name: "Zolotaya Dolina Sport Centre", emoji: '🏊', district: "Yunusobod",
+    lat: 41.354681, lng: 69.301045, address: "Chinobod, 61 (instrumentalniy zavod, sanatoriy \"Chinabad\")", phone: "+998(71)212-18-53", site: "zolotaya-dolina.uz",
+    rating: 0, reviews: 0, priceFrom: 0, verified: false, sponsored: false, trial: '',
+    activities: ["Gym","Swimming"], audience: ["Mixed"], facilities: [],
+    hours: "06:00 – 22:00", open24: false, equipment: [], trainers: [], timetable: [], packages: [], cancel: '' },
+
+  { id: 'g13', name: "Chekhov Light Sport Club", emoji: '🏋️', district: "Mirobod",
+    lat: 41.299185, lng: 69.276524, address: "TARASA SHEVCHENKO, 28 (pab \"Irish Pub Patrick\"s\")", phone: "+998(71)252-23-53", site: "chekhovsport.uz",
+    rating: 0, reviews: 0, priceFrom: 0, verified: false, sponsored: false, trial: '',
+    activities: ["Gym","Fitness"], audience: ["Mixed"], facilities: [],
+    hours: "07:00 – 23:00", open24: false, equipment: [], trainers: [], timetable: [], packages: [], cancel: '' },
+
+  { id: 'g14', name: "Magic Galaxy Fitness", emoji: '🏋️', district: "Chilonzor",
+    lat: 41.271305, lng: 69.175613, address: "Zargarlik, 46A (Semeynaya poliklinika № 35, Magic pizza)", phone: "+998(71)207-71-71", site: "",
+    rating: 0, reviews: 0, priceFrom: 0, verified: false, sponsored: false, trial: '',
+    activities: ["Gym"], audience: ["Mixed"], facilities: [],
+    hours: "", open24: false, equipment: [], trainers: [], timetable: [], packages: [], cancel: '' },
+
+  { id: 'g15', name: "Nika Sport Bodomzor (women only)", emoji: '🧘', district: "Mirzo Ulug'bek",
+    lat: 41.347100, lng: 69.351300, address: "m-v Buz-2, 69 (magazin «Chimgan»)", phone: "+998(71)263-52-03", site: "nikasport.uz",
+    rating: 0, reviews: 0, priceFrom: 0, verified: false, sponsored: false, trial: '',
+    activities: ["Gym","Fitness"], audience: ["Women-only"], facilities: [],
+    hours: "10:00 – 21:00", open24: false, equipment: [], trainers: [], timetable: [], packages: [], cancel: '' },
+
+  { id: 'g16', name: "Proform Fitness", emoji: '💪', district: "Yunusobod",
+    lat: 41.312539, lng: 69.272334, address: "SAYILGOX, 3 (restoran \"ZARAFSHAN\", biznes-sentr \"POYTAXT\")", phone: "+998(78)113-23-24", site: "proform.uz",
+    rating: 0, reviews: 0, priceFrom: 0, verified: false, sponsored: false, trial: '',
+    activities: ["Gym","Cross-training"], audience: ["Mixed"], facilities: [],
+    hours: "08:00 – 23:00", open24: false, equipment: [], trainers: [], timetable: [], packages: [], cancel: '' },
+
+  { id: 'g17', name: "Fitness House", emoji: '🏋️', district: "Yunusobod",
+    lat: 41.355400, lng: 69.287900, address: "Amira Temura, 129B, TRS I-MAXI, 5 et.", phone: "+998(71)212-12-47", site: "",
+    rating: 0, reviews: 0, priceFrom: 0, verified: false, sponsored: false, trial: '',
+    activities: ["Gym","Fitness"], audience: ["Mixed"], facilities: [],
+    hours: "08:00 – 22:00", open24: false, equipment: [], trainers: [], timetable: [], packages: [], cancel: '' },
+
+  { id: 'g18', name: "Ideal Fitness", emoji: '🏋️', district: "Mirzo Ulug'bek",
+    lat: 41.319400, lng: 69.300900, address: "pr-t Mustakillik, 88", phone: "+998(71)286-11-23", site: "",
+    rating: 0, reviews: 0, priceFrom: 0, verified: false, sponsored: false, trial: '',
+    activities: ["Gym","Fitness"], audience: ["Mixed"], facilities: [],
+    hours: "", open24: false, equipment: [], trainers: [], timetable: [], packages: [], cancel: '' },
+
+  { id: 'g19', name: "Master Sport Training", emoji: '💪', district: "Yunusobod",
+    lat: 41.358500, lng: 69.276300, address: "Axmad Donish, 64", phone: "+998(99)842-21-04", site: "",
+    rating: 0, reviews: 0, priceFrom: 0, verified: false, sponsored: false, trial: '',
+    activities: ["Gym","Cross-training"], audience: ["Mixed"], facilities: [],
+    hours: "", open24: false, equipment: [], trainers: [], timetable: [], packages: [], cancel: '' },
+
+  { id: 'g20', name: "Katta Tanaffus", emoji: '🏋️', district: "Chilonzor",
+    lat: 41.294300, lng: 69.217500, address: "m-v Chilanzar-5, 28, of. 1", phone: "+998(71)200-74-74", site: "katta-tanaffus.uz",
+    rating: 0, reviews: 0, priceFrom: 0, verified: false, sponsored: false, trial: '',
+    activities: ["Gym"], audience: ["Mixed"], facilities: [],
+    hours: "", open24: false, equipment: [], trainers: [], timetable: [], packages: [], cancel: '' },
+
+  { id: 'g21', name: "Afina Fitness Complex", emoji: '🤸', district: "Chilonzor",
+    lat: 41.293165, lng: 69.236849, address: "m-v CHILANZAR-1, 48 (shkola №66, bank \"XALK BANK\")", phone: "+998(71)253-62-70", site: "",
+    rating: 0, reviews: 0, priceFrom: 0, verified: false, sponsored: false, trial: '',
+    activities: ["Gym","Fitness"], audience: ["Mixed"], facilities: [],
+    hours: "09:00 – 22:00", open24: false, equipment: [], trainers: [], timetable: [], packages: [], cancel: '' },
+
+  { id: 'g22', name: "Aquarius Club", emoji: '🏊', district: "Yunusobod",
+    lat: 41.338074, lng: 69.283820, address: "AMIRA TEMURA, 107 A (zdanie \"International Hotel\" (bivsh. \"Interkontinental\"), st.m. \"Badamzar\")", phone: "+998(78)120-70-00", site: "intercontinental.com",
+    rating: 0, reviews: 0, priceFrom: 0, verified: false, sponsored: false, trial: '',
+    activities: ["Swimming","Gym","Sauna"], audience: ["Mixed"], facilities: [],
+    hours: "06:00 – 23:00", open24: false, equipment: [], trainers: [], timetable: [], packages: [], cancel: '' },
+
+  { id: 'g23', name: "Atletika Fitness Complex", emoji: '🏋️', district: "Chilonzor",
+    lat: 41.293640, lng: 69.223843, address: "m-v Chilanzar-5, Mukimi, 15A (naprotiv kluba \"Alligator\", stomatologicheskaya klinika)", phone: "+998(71)288-32-79", site: "",
+    rating: 0, reviews: 0, priceFrom: 0, verified: false, sponsored: false, trial: '',
+    activities: ["Gym","Fitness"], audience: ["Mixed"], facilities: [],
+    hours: "09:00 – 21:30", open24: false, equipment: [], trainers: [], timetable: [], packages: [], cancel: '' },
+
+  { id: 'g24', name: "Body Tech", emoji: '💪', district: "Mirzo Ulug'bek",
+    lat: 41.336979, lng: 69.366388, address: "m-v Karasu-1, Gulsara (kolso avt.: 21, 63 i dr. (Karasu-1), supermarket \"Dunyo\" (Karasu))", phone: "+998(95)195-93-69", site: "",
+    rating: 0, reviews: 0, priceFrom: 0, verified: false, sponsored: false, trial: '',
+    activities: ["Gym","Fitness"], audience: ["Mixed"], facilities: [],
+    hours: "09:00 – 22:00", open24: false, equipment: [], trainers: [], timetable: [], packages: [], cancel: '' },
+
+  { id: 'g25', name: "Lokomotiv Sport Club", emoji: '⚽', district: "Mirobod",
+    lat: 41.276202, lng: 69.273392, address: "KIZIL-ARVAT, 28 (bivsh. Tezikovskiy rinok, ministerstvo kulturi RUz)", phone: "+998(71)299-04-57", site: "",
+    rating: 0, reviews: 0, priceFrom: 0, verified: false, sponsored: false, trial: '',
+    activities: ["Gym","Football","Athletics"], audience: ["Mixed"], facilities: [],
+    hours: "09:00 – 18:00", open24: false, equipment: [], trainers: [], timetable: [], packages: [], cancel: '' },
+
+  { id: 'g26', name: "Chameleon Family Fitness", emoji: '👨‍👩‍👧', district: "Yunusobod",
+    lat: 41.326003, lng: 69.274670, address: "pr-t Sharafa Rashidova, 71 (restoran \"Majeour\" (bivsh. kafe \"Shirin\"))", phone: "+998(71)237-61-58", site: "",
+    rating: 0, reviews: 0, priceFrom: 0, verified: false, sponsored: false, trial: '',
+    activities: ["Gym","Fitness"], audience: ["Mixed","Family"], facilities: ["Child-friendly"],
+    hours: "10:00 – 22:00", open24: false, equipment: [], trainers: [], timetable: [], packages: [], cancel: '' },
 ];
 
 const COACHES = [
